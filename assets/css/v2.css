@@ -46,3 +46,5 @@
 .appeal__motto{font-family:var(--display);text-transform:uppercase;font-size:clamp(20px,3vw,28px)!important;color:#fff!important;margin-top:18px!important}
 .appeal .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
 .about__play a{color:inherit}
+.resources__apps{margin-bottom:20px}
+.fact a,.note a{color:var(--gold-2);text-decoration:underline;text-underline-offset:2px}
