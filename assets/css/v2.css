@@ -46,6 +46,12 @@
 .appeal__motto{font-family:var(--display);text-transform:uppercase;font-size:clamp(20px,3vw,28px)!important;color:#fff!important;margin-top:18px!important}
 .appeal .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
 .about__play a{color:inherit}
+/* 15.12.2026: довші рядки вакансій і картки «Три шляхи» без цитат */
+.vac__meta li{align-items:flex-start}
+.vac__meta span:last-child{flex:1;min-width:0;text-align:right}
+.story--path p{margin:0;font-size:16.5px;line-height:1.55;color:#DADDE1}
+.stories__note{margin:22px 0 0;color:var(--dim);font-size:14.5px;max-width:720px}
+.footer li{overflow-wrap:anywhere}
 .resources__apps{margin-bottom:20px}
 .fact a,.note a{color:var(--gold-2);text-decoration:underline;text-underline-offset:2px}
 /* 15.12.2026: головна на мобільному — обидві кнопки першого екрана над нижньою панеллю (390×844) */
