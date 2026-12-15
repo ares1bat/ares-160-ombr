@@ -1,0 +1,75 @@
+/* Click-to-load YouTube facade. New classes only, so section-spacing edits stay untouched. */
+.yt-facade{margin:0}
+.yt-facade__stage{
+  position:relative;
+  aspect-ratio:16/9;
+  border-radius:18px;
+  overflow:hidden;
+  border:1px solid var(--line-2);
+  background:#0d0e10;
+}
+.yt-facade__hit{
+  position:absolute;
+  inset:0;
+  display:block;
+  width:100%;
+  height:100%;
+  margin:0;
+  padding:0;
+  border:0;
+  background:#0d0e10;
+  color:inherit;
+  cursor:pointer;
+  text-align:left;
+  appearance:none;
+  -webkit-appearance:none;
+}
+.yt-facade__hit:focus{outline:none}
+.yt-facade__hit:focus-visible{outline:none;box-shadow:inset 0 0 0 3px var(--gold-2)}
+.yt-facade__stage:has(.yt-facade__hit:focus-visible){outline:2px solid var(--gold-2);outline-offset:4px}
+.yt-facade__img{width:100%;height:100%;object-fit:cover;object-position:center}
+.yt-facade__hit::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(180deg,rgba(10,10,11,.12),rgba(10,10,11,.42));
+  pointer-events:none;
+}
+.yt-facade__play{
+  position:absolute;
+  z-index:1;
+  left:50%;
+  top:50%;
+  transform:translate(-50%,-50%);
+  width:88px;
+  height:88px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  background:rgba(10,10,11,.72);
+  border:2px solid var(--gold);
+  color:var(--gold-2);
+  box-shadow:0 16px 40px rgba(0,0,0,.45);
+  pointer-events:none;
+  transition:background .2s,border-color .2s,transform .2s;
+}
+.yt-facade__play .icon{width:34px;height:34px;margin-left:4px}
+.yt-facade__hit:hover .yt-facade__play,
+.yt-facade__hit:focus-visible .yt-facade__play{
+  background:rgba(234,154,50,.22);
+  border-color:var(--gold-2);
+  transform:translate(-50%,-50%) scale(1.05);
+}
+.yt-facade__player{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+.yt-facade__cap{margin:14px 2px 0;font-size:14px;color:var(--muted)}
+.yt-facade__cap a{color:var(--gold-2);text-decoration:underline;text-underline-offset:3px}
+.yt-facade__cap a:hover{color:#fff}
+@media (max-width:520px){
+  .yt-facade__play{width:68px;height:68px}
+  .yt-facade__play .icon{width:26px;height:26px}
+}
+@media (prefers-reduced-motion:reduce){
+  .yt-facade__play{transition:none}
+  .yt-facade__hit:hover .yt-facade__play,
+  .yt-facade__hit:focus-visible .yt-facade__play{transform:translate(-50%,-50%)}
+}
