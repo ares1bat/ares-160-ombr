@@ -83,7 +83,9 @@ body.home .hero h1 > span{white-space:nowrap}
 .hero-path--abroad:hover{background:rgba(234,154,50,.16);border-color:var(--gold)}
 .hero-path:focus-visible,.path:focus-visible{outline:2px solid var(--gold-2);outline-offset:3px}
 .paths__grid--3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.paths__grid--3 .path{display:flex;flex-direction:column}
 .paths__grid--3 .path h3{font-size:clamp(22px,2vw,28px)}
+.paths__grid--3 .path .link-arrow{margin-top:auto}
 .path--steel{border-top:3px solid #E6E8EC}
 .path--gold .card__tag{color:var(--gold-2)}
 .path--gold .card__tag::before{background:var(--gold);box-shadow:0 0 0 4px rgba(234,154,50,.2)}
@@ -114,6 +116,9 @@ body.home .hero h1 > span{white-space:nowrap}
 .hero__ctas .btn__label .icon{margin-left:10px;vertical-align:-3px}
 @media (max-width:1100px){
   .paths__grid--3{grid-template-columns:1fr}
+  /* Заголовок секції в один стовпчик разом із картками: інакше довгий вступ
+     стискає «Оберіть свій» у вузьку колонку (768). */
+  .paths .section__head{flex-direction:column;align-items:flex-start;gap:18px}
 }
 @media (max-width:760px) and (max-height:780px){
   body.home .hero__emblem{top:6px;height:78px}
