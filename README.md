@@ -21,7 +21,7 @@
 |---|---|
 | [index.html](https://ares1bat.github.io/ares-160-ombr/) | Головна: два шляхи (СЗЧ / з-за кордону), вакансії, про батальйон, ресурси та можливості, історії, FAQ, форма заявки |
 | [szch.html](https://ares1bat.github.io/ares-160-ombr/szch.html) | Повернення з СЗЧ: звернення батальйону, страхи → відповіді, 5 кроків, FAQ, анонімна заявка, гаряча лінія МОУ **1512** |
-| [abroad.html](https://ares1bat.github.io/ares-160-ombr/abroad.html) | Долучитись перебуваючи за кордоном: маршрут через Український легіон, вимоги, документи, FAQ, офіційна форма [legion.army.gov.ua](https://legion.army.gov.ua/#join) |
+| [abroad.html](https://ares1bat.github.io/ares-160-ombr/abroad.html) | Долучитись перебуваючи за кордоном: маршрут через Український легіон, вимоги, документи, FAQ, офіційна форма [legion.army.gov.ua](https://legion.army.gov.ua/?utm_source=ares-site&utm_medium=referral&utm_campaign=ares-160&utm_content=readme-pages#join) |
 | [privacy.html](https://ares1bat.github.io/ares-160-ombr/privacy.html) | Політика конфіденційності: які дані збирає анонімна заявка, куди вони потрапляють, як попросити їх видалити |
 
 ## Скриншоти · Screenshots
@@ -84,6 +84,8 @@ _shots/       скриншоти
 - Додано OG/Twitter-теги (картинка `assets/img/og-ares.png`) та apple-touch-icon.
 - Мобільна головна: обидві кнопки першого екрана видно над нижньою панеллю на екрані 390×844.
 - README: уточнено, як працює анонімна заявка (WhatsApp / e-mail).
+- Додано `sitemap.xml` (4 сторінки), `robots.txt` (дозвіл для всіх, посилання на sitemap) і `<link rel="canonical">` на кожній сторінці. Мета-тег `noindex, nofollow` без змін — публічну індексацію вмикає власник.
+- Вихідні посилання на legion.army.gov.ua позначено UTM (`utm_source=ares-site`, `utm_medium=referral`, `utm_campaign=ares-160`); якір `#join` збережено.
 
 ## Ліцензія
 
