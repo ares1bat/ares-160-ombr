@@ -2,7 +2,10 @@
 .langs{display:flex;gap:2px;border:1px solid var(--line-2);border-radius:10px;padding:3px;font:600 12px var(--body)}
 .langs a{padding:6px 8px;border-radius:7px;color:var(--muted)}
 .langs a[aria-current]{background:var(--gold-dim);color:var(--gold-2)}
-.hero--sub{min-height:auto;padding:72px 0 64px}
+.hero--sub{min-height:auto;padding:72px 0 0}
+/* Subpage hero fades into the same background as the next plain section.
+   Keep the hero's own bottom inset; don't add a second section padding on top. */
+.hero--sub+.section:not(.section--alt){padding-top:0}
 .hero--sub .hero__media{opacity:.55}
 .paths__grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 .path{display:block;padding:30px;border-radius:var(--radius);border:1px solid var(--line-2);background:var(--panel);transition:.2s}
@@ -15,9 +18,11 @@
 .fact b{display:block;font-family:var(--display);font-size:30px;color:var(--gold-2);line-height:1.1}
 .fact p{color:var(--muted);font-size:14.5px;margin:10px 0 0}
 .src{font-size:.78em;color:var(--steel);text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
-.note{color:var(--muted);font-size:14px;margin-top:22px}
+.note{color:var(--muted);font-size:14px;margin:22px 0 0}
 .req{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.req .join-list{margin-bottom:0}
 .req .join-list li{margin:12px 0}
+.req .join-list li:last-child{margin-bottom:0}
 .video{margin-top:28px}
 .video__link{display:flex;gap:16px;align-items:center;padding:20px;border:1px solid var(--line-2);border-radius:var(--radius);background:var(--panel)}
 .video__link .icon{width:40px;height:40px;color:var(--red-2);flex:none}
