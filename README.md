@@ -14,7 +14,7 @@
 ---
 
 ## Зміст · Contents
-- [Сторінки · Pages](#сторінки--pages) · [Скриншоти · Screenshots](#скриншоти--screenshots) · [Запуск локально · Run locally](#запуск-локально--run-locally) · [Структура · Layout](#структура--layout) · [Статус · Status](#статус--status) · [Як долучитися · Contributing](#як-долучитися--contributing)
+- [Сторінки · Pages](#сторінки--pages) · [Скриншоти · Screenshots](#скриншоти--screenshots) · [Запуск локально · Run locally](#запуск-локально--run-locally) · [Перевірки CI · CI](#перевірки-ci--ci) · [Структура · Layout](#структура--layout) · [Статус · Status](#статус--status) · [Як долучитися · Contributing](#як-долучитися--contributing)
 
 ## Сторінки · Pages
 | Сторінка | Зміст |
@@ -37,6 +37,20 @@ python3 -m http.server 8765   # у корені репозиторію
 # відкрийте http://localhost:8765
 ~~~
 Скриншоти оновлює `python _shots/render.py` (потрібен запущений локальний сервер).
+
+## Перевірки CI · CI
+На pull request і на push у `main` працює [`.github/workflows/site-checks.yml`](.github/workflows/site-checks.yml). Каталог `_shots/` у перевірки не входить.
+
+| Перевірка | Роль |
+|---|---|
+| `site-checks` | Блокує. HTML ([html-validate](.github/htmlvalidate.json)) і внутрішні посилання та якорі (lychee, offline). Точне ім’я required status check — `site-checks`. |
+| `external-links` | Звіт. Зовнішні URL не валять збірку: частина держсайтів віддає 403 ботам (наприклад `lfrecruiting.mil.gov.ua`). |
+| `content-guard` | Звіт, поки в job стоїть `continue-on-error: true`. Падає, якщо в HTML є `noindex` (навіть у коментарі), видимі чернетки (`class="tbd"` поза коментарями, `[уточнити`, `заглушка`, `чернетка` і форми на `чернетк…`, `не публікувати`) або `href="#"`. |
+| `lighthouse` | Звіт, mobile. Пороги: SEO ≥ 0.9, accessibility ≥ 0.9. |
+
+html-validate іде від пресета recommended. Вимкнені лише правила, які поточні сторінки свідомо не виконують: нижній регістр `<!doctype html>`, кілька inline-стилів, title довший за 70 символів, пробіли в телефонних номерах, `<input>` без `type` (тип і так `text`), мобільне `<nav>` без окремого `aria-label`, пропуск рівня заголовка (h1→h3 у смузі довіри, h2→h4 в підвалі).
+
+Щоб зробити content guard блокуючим: у job `content-guard` змінити `continue-on-error: true` на `false`. Після цього в правилах гілки `main` додати обов’язкову перевірку з точним іменем **`content-guard`**. Блокуюча перевірка, яку варто вимагати вже зараз, має точне ім’я **`site-checks`**.
 
 ## Структура · Layout
 ~~~
@@ -87,6 +101,7 @@ _shots/       скриншоти
 - Додано `sitemap.xml` (4 сторінки), `robots.txt` (дозвіл для всіх, посилання на sitemap) і `<link rel="canonical">` на кожній сторінці.
 - Знято мета-тег `noindex, nofollow` з усіх сторінок: сайт відкритий для пошуковиків.
 - На сторінки внесено підготовлені формулювання. Не вставляли строк відповіді, графік контактів, соцмережі, власний домен і обіцянку щодо завдань після повернення; підпис фону і відеоплеєр прибрано, доки немає погоджених матеріалів. Мітки «Після СЗЧ» з карток посад знято.
+- CI: блокуюча перевірка `site-checks` (HTML і внутрішні посилання); звіти `external-links`, `content-guard`, `lighthouse`. Див. [Перевірки CI](#перевірки-ci--ci).
 - Вихідні посилання на legion.army.gov.ua позначено UTM (`utm_source=ares-site`, `utm_medium=referral`, `utm_campaign=ares-160`); якір `#join` збережено.
 
 ## Ліцензія
