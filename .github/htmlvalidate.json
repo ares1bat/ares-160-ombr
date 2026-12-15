@@ -1,0 +1,14 @@
+{
+  "root": true,
+  "extends": ["html-validate:recommended"],
+  "elements": ["html5"],
+  "rules": {
+    "doctype-style": "off",
+    "heading-level": "off",
+    "long-title": "off",
+    "no-implicit-input-type": "off",
+    "no-inline-style": "off",
+    "tel-non-breaking": "off",
+    "unique-landmark": "off"
+  }
+}

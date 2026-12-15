@@ -1,0 +1,120 @@
+# Site checks for the static GitHub Pages site.
+#
+# Required status check to add on main: the job name `site-checks`
+# (shown as "Site checks / site-checks").
+#
+# content-guard reports draft markers and does not fail the workflow while
+# `continue-on-error` below is true. Change that one value to false to make
+# the guard blocking, then require the check `content-guard`.
+
+name: Site checks
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site-checks-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  site-checks:
+    name: site-checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+
+      - name: Validate HTML
+        run: npx --yes html-validate@10.5.0 --config .github/htmlvalidate.json --formatter stylish ./*.html
+
+      - name: Internal links and anchors
+        uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
+        with:
+          fail: true
+          args: >-
+            --offline
+            --no-progress
+            --include-fragments=anchor-only
+            --config .github/lychee.toml
+            index.html
+            szch.html
+            abroad.html
+            privacy.html
+            assets/css/style.css
+            assets/css/v2.css
+
+      - name: Content guard self-test
+        run: python3 scripts/content_guard.py --self-test
+
+  external-links:
+    name: external-links
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    # Report only. lfrecruiting.mil.gov.ua and some other gov hosts return 403
+    # to the lychee user agent; that must not fail the workflow.
+    continue-on-error: true
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: External links
+        uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
+        with:
+          fail: true
+          args: >-
+            --no-progress
+            --scheme https
+            --scheme http
+            --max-retries 1
+            --max-concurrency 8
+            --timeout 20
+            --config .github/lychee.toml
+            index.html
+            szch.html
+            abroad.html
+            privacy.html
+
+  content-guard:
+    name: content-guard
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    # BLOCKING SWITCH: set this to false to fail the workflow when served HTML
+    # contains noindex, visible draft markers, or href="#".
+    # Check name to require afterwards: content-guard
+    continue-on-error: true
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Draft, noindex, and placeholder links
+        run: python3 scripts/content_guard.py
+
+  lighthouse:
+    name: lighthouse
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    # Mobile Lighthouse report. Assertions are SEO >= 0.9 and accessibility >= 0.9.
+    # A miss is recorded on this job and does not fail the workflow.
+    continue-on-error: true
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Lighthouse CI (mobile)
+        uses: treosh/lighthouse-ci-action@f7e634c1119b73c70851271c2182a2be93d762a1 # 13.8.0
+        with:
+          configPath: .github/lighthouserc.json
+          uploadArtifacts: true
+          temporaryPublicStorage: true

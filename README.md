@@ -14,7 +14,7 @@
 ---
 
 ## Зміст · Contents
-- [Сторінки · Pages](#сторінки--pages) · [Скриншоти · Screenshots](#скриншоти--screenshots) · [Запуск локально · Run locally](#запуск-локально--run-locally) · [Структура · Layout](#структура--layout) · [Статус · Status](#статус--status) · [Як долучитися · Contributing](#як-долучитися--contributing)
+- [Сторінки · Pages](#сторінки--pages) · [Скриншоти · Screenshots](#скриншоти--screenshots) · [Запуск локально · Run locally](#запуск-локально--run-locally) · [Перевірки CI · CI](#перевірки-ci--ci) · [Структура · Layout](#структура--layout) · [Статус · Status](#статус--status) · [Як долучитися · Contributing](#як-долучитися--contributing)
 
 ## Сторінки · Pages
 | Сторінка | Зміст |
@@ -38,6 +38,20 @@ python3 -m http.server 8765   # у корені репозиторію
 ~~~
 Скриншоти оновлює `python _shots/render.py` (потрібен запущений локальний сервер).
 
+## Перевірки CI · CI
+На pull request і на push у `main` працює [`.github/workflows/site-checks.yml`](.github/workflows/site-checks.yml). Каталог `_shots/` у перевірки не входить.
+
+| Перевірка | Роль |
+|---|---|
+| `site-checks` | Блокує. HTML ([html-validate](.github/htmlvalidate.json)) і внутрішні посилання та якорі (lychee, offline). Це ім’я required status check. |
+| `external-links` | Звіт. Зовнішні URL не валять збірку: частина держсайтів віддає 403 ботам (наприклад `lfrecruiting.mil.gov.ua`). |
+| `content-guard` | Звіт, поки в job стоїть `continue-on-error: true`. Падає, якщо в HTML є `noindex` (навіть у коментарі), видимі чернетки (`class="tbd"` поза коментарями, `[уточнити`, `заглушка`, `чернетка` і форми на `чернетк…`, `не публікувати`) або `href="#"`. |
+| `lighthouse` | Звіт, mobile. Пороги: SEO ≥ 0.9, accessibility ≥ 0.9. |
+
+html-validate іде від пресета recommended. Вимкнені лише правила, які поточні сторінки свідомо не виконують: нижній регістр `<!doctype html>`, кілька inline-стилів, title довший за 70 символів, пробіли в телефонних номерах, `<input>` без `type` (тип і так `text`), мобільне `<nav>` без окремого `aria-label`, пропуск рівня заголовка (h1→h3 у смузі довіри, h2→h4 в підвалі).
+
+Щоб зробити content guard блокуючим: у job `content-guard` змінити `continue-on-error: true` на `false`. Після цього в правилах гілки `main` додати обов’язкову перевірку **`content-guard`**. Блокуюча перевірка, яку варто вимагати вже зараз, — **`site-checks`** (у списку перевірок: `Site checks / site-checks`).
+
 ## Структура · Layout
 ~~~
 index.html · szch.html · abroad.html · privacy.html
@@ -52,7 +66,7 @@ _shots/       скриншоти
 - v3 онлайн на GitHub Pages (гілка `main`, корінь).
 - Анонімна заявка (СЗЧ) відкриває WhatsApp +380 99 064 15 65 або поштову програму (лист на ares.1bat@gmail.com) з уже заповненим текстом; надсилає її сам користувач, сайт нічого не зберігає.
 - Позначки `[уточнити]` — неперевірені факти, які чекають підтвердження.
-- Поки що `noindex`; відкриття для пошуковиків — у [дорожній карті](https://github.com/ares1bat/ares-docs/blob/main/docs/knowledge/roadmap.md).
+- `noindex` зі сторінок знято. Повернення тега ловить [content guard](#перевірки-ci--ci).
 
 ## Як долучитися · Contributing
 Див. [CONTRIBUTING](https://github.com/ares1bat/.github/blob/main/CONTRIBUTING.md) і [SECURITY](https://github.com/ares1bat/.github/blob/main/SECURITY.md). Контакти: ares.1bat@gmail.com · [@Ares160ombr](https://t.me/Ares160ombr).
@@ -84,7 +98,9 @@ _shots/       скриншоти
 - Додано OG/Twitter-теги (картинка `assets/img/og-ares.png`) та apple-touch-icon.
 - Мобільна головна: обидві кнопки першого екрана видно над нижньою панеллю на екрані 390×844.
 - README: уточнено, як працює анонімна заявка (WhatsApp / e-mail).
-- Додано `sitemap.xml` (4 сторінки), `robots.txt` (дозвіл для всіх, посилання на sitemap) і `<link rel="canonical">` на кожній сторінці. Мета-тег `noindex, nofollow` без змін — публічну індексацію вмикає власник.
+- Додано `sitemap.xml` (4 сторінки), `robots.txt` (дозвіл для всіх, посилання на sitemap) і `<link rel="canonical">` на кожній сторінці.
+- Зі сторінок знято `noindex, nofollow`.
+- CI: блокуюча перевірка `site-checks` (HTML і внутрішні посилання); звіти `external-links`, `content-guard`, `lighthouse`. Див. [Перевірки CI](#перевірки-ci--ci).
 - Вихідні посилання на legion.army.gov.ua позначено UTM (`utm_source=ares-site`, `utm_medium=referral`, `utm_campaign=ares-160`); якір `#join` збережено.
 
 ## Ліцензія

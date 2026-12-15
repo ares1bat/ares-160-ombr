@@ -1,0 +1,16 @@
+# Shared by the blocking internal check and the external report.
+# Placeholder href="#" is owned by scripts/content_guard.py, not by lychee,
+# so draft links do not fail site-checks while copy is still being filled in.
+exclude = ["#$"]
+
+# Screenshot tooling is not part of the published site.
+exclude_path = ["_shots"]
+
+# 429 is rate limiting, not a broken link. 403 stays a failure (reported
+# by the external-links job; some gov sites reject the lychee user agent).
+accept = ["100..=103", "200..=299", "429"]
+
+timeout = 20
+max_retries = 1
+max_concurrency = 8
+include_mail = false
