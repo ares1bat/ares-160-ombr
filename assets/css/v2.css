@@ -54,11 +54,40 @@
 .footer li{overflow-wrap:anywhere}
 .resources__apps{margin-bottom:20px}
 .fact a,.note a{color:var(--gold-2);text-decoration:underline;text-underline-offset:2px}
-/* 15.12.2026: головна на мобільному — обидві кнопки першого екрана над нижньою панеллю (390×844) */
+/* Головна на мобільному: обидві CTA першого екрана цілком над нижньою панеллю.
+   Заголовок — три рядки, як на десктопі (інакше «Разом.» переноситься і кнопки
+   сідають під панель). Нижче 700px додатково стискаємо шеврон і відступи. */
 @media (max-width:760px){
   body.home .hero__inner{padding-top:150px;padding-bottom:36px}
   body.home .hero__emblem{top:16px;height:118px}
-  body.home .hero h1{font-size:clamp(34px,9.6vw,40px)}
+  body.home .hero h1{
+    margin-top:10px;
+    font-size:clamp(26px,7.5vw,32px);
+    line-height:1.02;
+  }
+  body.home .hero h1 > span{white-space:nowrap}
   body.home .hero__sub{margin-top:12px}
   body.home .hero__ctas{margin-top:16px}
+  body.home .hero__ctas .btn{
+    height:auto;
+    min-height:50px;
+    padding:11px 12px;
+    white-space:normal;
+    text-align:center;
+    line-height:1.25;
+    font-size:15px;
+  }
+  body.home .hero__ctas .btn__label{display:block;width:100%;text-align:center}
+}
+.hero__ctas .btn__label .icon{margin-left:10px;vertical-align:-3px}
+@media (max-width:760px) and (max-height:700px){
+  body.home .hero__emblem{top:8px;height:92px}
+  body.home .hero__inner{padding-top:112px;padding-bottom:24px}
+  body.home .hero .eyebrow{font-size:10.5px;letter-spacing:.12em}
+  body.home .hero .eyebrow::before{width:14px}
+  body.home .hero h1{margin-top:6px}
+  body.home .hero__sub{margin-top:8px;font-size:14.5px;line-height:1.42}
+  body.home .hero__ctas{margin-top:10px;gap:8px}
+  body.home .hero__ctas .btn{min-height:46px;padding:8px 12px;font-size:14.5px}
+  body.home .hero__assure{margin-top:14px;gap:7px}
 }

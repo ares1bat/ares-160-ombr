@@ -5,7 +5,7 @@
 :root{
   --bg:#0A0A0B; --bg-2:#0F1012; --panel:#15171A; --panel-2:#1B1E22;
   --line:rgba(255,255,255,.08); --line-2:rgba(255,255,255,.14);
-  --text:#ECEDEF; --muted:#A4A9B1; --dim:#737983; --steel:#8B929C;
+  --text:#ECEDEF; --muted:#A4A9B1; --dim:#7B818B; --steel:#8B929C;
   --gold:#EA9A32; --gold-2:#FBD373; --gold-dim:rgba(234,154,50,.13); --bronze:#6C3D14;
   --red:#B50E10; --red-2:#D91313; --red-glow:rgba(217,19,19,.38);
   --radius:14px; --radius-sm:10px;
@@ -152,6 +152,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .vac__meta{list-style:none;padding:0;margin:0 0 22px;display:grid;gap:8px;font-size:14px;color:var(--muted)}
 .vac__meta li{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding-top:8px}
 .vac__meta span:first-child{color:var(--dim)}
+.vac__meta span.tbd{color:var(--gold-2)}
 .vac .link-arrow{margin-top:auto}
 .vacs__alt{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:28px;color:var(--muted);font-size:15px}
 .vacs__alt a{color:var(--text);font-weight:600;border-bottom:1px solid rgba(234,154,50,.5)}
