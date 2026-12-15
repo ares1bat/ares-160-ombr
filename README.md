@@ -43,14 +43,14 @@ python3 -m http.server 8765   # у корені репозиторію
 
 | Перевірка | Роль |
 |---|---|
-| `site-checks` | Блокує. HTML ([html-validate](.github/htmlvalidate.json)) і внутрішні посилання та якорі (lychee, offline). Це ім’я required status check. |
+| `site-checks` | Блокує. HTML ([html-validate](.github/htmlvalidate.json)) і внутрішні посилання та якорі (lychee, offline). Точне ім’я required status check — `site-checks`. |
 | `external-links` | Звіт. Зовнішні URL не валять збірку: частина держсайтів віддає 403 ботам (наприклад `lfrecruiting.mil.gov.ua`). |
 | `content-guard` | Звіт, поки в job стоїть `continue-on-error: true`. Падає, якщо в HTML є `noindex` (навіть у коментарі), видимі чернетки (`class="tbd"` поза коментарями, `[уточнити`, `заглушка`, `чернетка` і форми на `чернетк…`, `не публікувати`) або `href="#"`. |
 | `lighthouse` | Звіт, mobile. Пороги: SEO ≥ 0.9, accessibility ≥ 0.9. |
 
 html-validate іде від пресета recommended. Вимкнені лише правила, які поточні сторінки свідомо не виконують: нижній регістр `<!doctype html>`, кілька inline-стилів, title довший за 70 символів, пробіли в телефонних номерах, `<input>` без `type` (тип і так `text`), мобільне `<nav>` без окремого `aria-label`, пропуск рівня заголовка (h1→h3 у смузі довіри, h2→h4 в підвалі).
 
-Щоб зробити content guard блокуючим: у job `content-guard` змінити `continue-on-error: true` на `false`. Після цього в правилах гілки `main` додати обов’язкову перевірку **`content-guard`**. Блокуюча перевірка, яку варто вимагати вже зараз, — **`site-checks`** (у списку перевірок: `Site checks / site-checks`).
+Щоб зробити content guard блокуючим: у job `content-guard` змінити `continue-on-error: true` на `false`. Після цього в правилах гілки `main` додати обов’язкову перевірку з точним іменем **`content-guard`**. Блокуюча перевірка, яку варто вимагати вже зараз, має точне ім’я **`site-checks`**.
 
 ## Структура · Layout
 ~~~

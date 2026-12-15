@@ -1,7 +1,6 @@
 # Site checks for the static GitHub Pages site.
 #
-# Required status check to add on main: the job name `site-checks`
-# (shown as "Site checks / site-checks").
+# Required status check to add on main: the exact check name is `site-checks`.
 #
 # content-guard reports draft markers and does not fail the workflow while
 # `continue-on-error` below is true. Change that one value to false to make
