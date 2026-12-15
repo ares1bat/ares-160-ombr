@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ares1bat.github.io/ares-160-ombr/sitemap.xml
