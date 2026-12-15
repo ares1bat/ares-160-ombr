@@ -23,20 +23,17 @@
 | [szch.html](https://ares1bat.github.io/ares-160-ombr/szch.html) | Повернення з СЗЧ: звернення батальйону, страхи → відповіді, 5 кроків, FAQ, анонімна заявка, гаряча лінія МОУ **1512** |
 | [abroad.html](https://ares1bat.github.io/ares-160-ombr/abroad.html) | Долучитись перебуваючи за кордоном: маршрут через Український легіон, вимоги, документи, FAQ, офіційна форма [legion.army.gov.ua](https://legion.army.gov.ua/?utm_source=ares-site&utm_medium=referral&utm_campaign=ares-160&utm_content=readme-pages#join) |
 | [privacy.html](https://ares1bat.github.io/ares-160-ombr/privacy.html) | Політика конфіденційності: які дані збирає анонімна заявка, куди вони потрапляють, як попросити їх видалити |
+| [404.html](https://ares1bat.github.io/ares-160-ombr/404.html) | Сторінка «не знайдено» (`noindex`): посилання на головну, СЗЧ і анонімну заявку. Шляхи абсолютні від `/ares-160-ombr/`, щоб стилі відкривались і з неіснуючої адреси |
 
 ## Скриншоти · Screenshots
-<p align="center">
-  <img src="_shots/index_desktop.png" alt="Головна, десктоп" width="62%">
-  <img src="_shots/v3_mobile.png" alt="Головна, мобільний" width="17%">
-  <img src="_shots/szch_mobile.png" alt="СЗЧ, мобільний" width="17%">
-</p>
+Внутрішні знімки з папки `_shots/` (зокрема старі PL/EN) прибрано з гілки, яку віддає GitHub Pages. У `.nojekyll` Jekyll вимкнено, тож `exclude` у `_config.yml` їх би не сховав. Файли лишаються в історії git.
 
 ## Запуск локально · Run locally
 ~~~bash
 python3 -m http.server 8765   # у корені репозиторію
 # відкрийте http://localhost:8765
 ~~~
-Скриншоти оновлює `python _shots/render.py` (потрібен запущений локальний сервер).
+Сторінка 404 на GitHub Pages відкривається замість відсутньої адреси. Локальний `http.server` так не робить: щоб перевірити підшляхом проєкту, віддавайте батьківську теку і для неіснуючих URL віддавайте `ares-160-ombr/404.html`.
 
 ## Перевірки CI · CI
 На pull request і на push у `main` працює [`.github/workflows/site-checks.yml`](.github/workflows/site-checks.yml). Каталог `_shots/` у перевірки не входить.
@@ -54,12 +51,11 @@ html-validate іде від пресета recommended. Вимкнені лиш�
 
 ## Структура · Layout
 ~~~
-index.html · szch.html · abroad.html · privacy.html
+index.html · szch.html · abroad.html · privacy.html · 404.html
 assets/css/   style.css, v2.css
 assets/js/    main.js
 assets/fonts/ Oswald, Inter
 assets/img/   шеврон, фони
-_shots/       скриншоти
 ~~~
 
 ## Статус · Status
@@ -103,6 +99,9 @@ _shots/       скриншоти
 - На сторінки внесено підготовлені формулювання. Не вставляли строк відповіді, графік контактів, соцмережі, власний домен і обіцянку щодо завдань після повернення; підпис фону і відеоплеєр прибрано, доки немає погоджених матеріалів. Мітки «Після СЗЧ» з карток посад знято.
 - CI: блокуюча перевірка `site-checks` (HTML і внутрішні посилання); звіти `external-links`, `content-guard`, `lighthouse`. Див. [Перевірки CI](#перевірки-ci--ci).
 - Вихідні посилання на legion.army.gov.ua позначено UTM (`utm_source=ares-site`, `utm_medium=referral`, `utm_campaign=ares-160`); якір `#join` збережено.
+- Прибрано порожні `href="#"`, де є існуючий розділ сайту; якщо цілі немає — посилання знято. Три «Детальніше» в картках вакансій-заглушках лишені.
+- Додано `404.html` (українською, `noindex`, шляхи від `/ares-160-ombr/`).
+- Папку `_shots/` прибрано з гілки Pages. Історія git ці файли ще містить.
 
 ## Ліцензія
 
