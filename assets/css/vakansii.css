@@ -1,0 +1,54 @@
+/* Сторінка «Знайти вакансію». Мобільна сітка — один стовпчик, далі дві й три колонки. */
+.skip{position:absolute;left:8px;top:-48px;z-index:80;padding:10px 14px;border-radius:8px;background:var(--gold);color:#1A1004;font-weight:700}
+.skip:focus{top:8px}
+.vak-hero{padding-bottom:8px}
+.vak-hero .lead{max-width:760px}
+@media (max-width:760px){html{scroll-padding-bottom:88px}}
+.vak-hero .note a{color:var(--gold-2)}
+.filters{display:grid;grid-template-columns:1fr;gap:12px;margin-bottom:18px}
+.filters label{display:block;margin-bottom:6px;font-size:13px;font-weight:650;color:#D5D8DE}
+.filters input,.filters select{width:100%;min-height:48px;padding:10px 12px;border-radius:10px;border:1px solid var(--line-2);background:#0E0F12;color:var(--text)}
+.filters input::placeholder{color:#B7BDC6;opacity:1}
+.filters__hot,.filters__actions{display:flex;align-items:flex-end;gap:10px}
+.filters__actions .btn{flex:1}
+.check{display:flex;align-items:center;gap:10px;min-height:48px;margin:0;font-weight:650;cursor:pointer}
+.check input{width:22px;height:22px;min-height:22px;accent-color:var(--gold)}
+.jobs__count{margin:0;font-family:var(--display);font-size:clamp(22px,3vw,28px);letter-spacing:.02em;text-transform:uppercase;color:#fff}
+.jobs__share{margin:6px 0 18px;color:var(--muted);font-size:14px}
+.jobs{display:grid;grid-template-columns:1fr;gap:14px}
+.jobs__band{grid-column:1/-1;margin:8px 0 0;font-family:var(--display);font-weight:600;font-size:clamp(26px,3vw,34px);letter-spacing:.04em;text-transform:uppercase;color:var(--gold-2)}
+.jobs__band[hidden]{display:none}
+.job{display:flex;flex-direction:column;height:100%;min-width:0;padding:18px 18px 16px;border-radius:16px;border:1px solid rgba(234,154,50,.2);background:
+  radial-gradient(120% 90% at 100% 0%, rgba(181,14,16,.22), transparent 50%),
+  linear-gradient(180deg,#191512 0%,#121316 100%)}
+.job[hidden]{display:none}
+.job__title{margin:0;font-family:var(--display);font-weight:600;font-size:clamp(22px,2.4vw,26px);line-height:1.15;text-transform:uppercase}
+.job__title a{color:#fff}
+.job__title a:hover{color:var(--gold-2)}
+.job__pay{margin:12px 0 0;font-family:var(--display);font-weight:650;font-size:clamp(26px,2.2vw,36px);line-height:1.05;color:var(--gold-2)}
+.pay-unit{white-space:nowrap}
+.job__once{margin:8px 0 0;color:#F0D7A4;font-size:14.5px;line-height:1.4}
+.job__chips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0;padding:0;list-style:none}
+.job__chips .badge{margin:0}
+.job__line{margin:12px 0 0;color:#D5D8DE;font-size:14.5px;line-height:1.45}
+.job .btn{width:100%;margin-top:auto;padding-top:16px}
+.jobs__empty{margin-top:8px;padding:22px;border-radius:16px;border:1px dashed rgba(234,154,50,.45);background:rgba(234,154,50,.06)}
+.jobs__empty[hidden]{display:none}
+.jobs__empty-title{margin:0 0 8px;font-family:var(--display);font-size:28px;text-transform:uppercase;color:#fff}
+.jobs__empty p{margin:0;color:#D5D8DE}
+.jobs__suggest{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.jobs__suggest button{min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid rgba(234,154,50,.5);background:transparent;color:var(--gold-2);font-weight:650;cursor:pointer}
+.jobs__suggest button:hover{background:rgba(234,154,50,.12)}
+.filters :focus-visible,.job__title a:focus-visible,.jobs__suggest button:focus-visible,.skip:focus{outline:2px solid var(--gold-2);outline-offset:3px}
+.pay-how{margin-top:22px}
+@media (min-width:720px){
+  .filters{grid-template-columns:1fr 1fr}
+  .filters__q,.filters__actions{grid-column:1/-1}
+  .jobs{grid-template-columns:1fr 1fr}
+}
+@media (min-width:1100px){
+  .filters{grid-template-columns:1.4fr 1fr 1fr 1fr}
+  .filters__q,.filters__actions{grid-column:auto}
+  .filters__actions{grid-column:span 2}
+  .jobs{grid-template-columns:1fr 1fr 1fr}
+}

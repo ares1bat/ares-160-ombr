@@ -25,7 +25,7 @@
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/Oswald.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="assets/css/style.css">
-<link rel="stylesheet" href="assets/css/v2.css?v=9">
+<link rel="stylesheet" href="assets/css/v2.css?v=11">
 <!-- Без сторонніх скриптів аналітики/пікселів (вимога для сторінок СЗЧ). -->
 </head>
 <body class="home">
@@ -72,7 +72,7 @@
     <nav class="nav" aria-label="Головне меню">
       <a href="szch.html">Повернення з СЗЧ</a>
       <a href="abroad.html">За кордоном</a>
-      <a href="#vacancies">Вакансії</a>
+      <a href="vakansii.html">Вакансії</a>
       <a href="#resources">Ресурси</a>
       <a href="#about">Про батальйон</a>
       <a href="#stories">Історії</a>
@@ -95,7 +95,7 @@
   <nav>
     <a href="szch.html" data-menu-close>Повернення з СЗЧ</a>
     <a href="abroad.html" data-menu-close>За кордоном</a>
-    <a href="#vacancies" data-menu-close>Вакансії</a>
+    <a href="vakansii.html" data-menu-close>Вакансії</a>
     <a href="#resources" data-menu-close>Ресурси</a>
     <a href="#about" data-menu-close>Про батальйон</a>
     <a href="#stories" data-menu-close>Історії</a>
@@ -278,47 +278,101 @@
         <p class="lead" id="ua-route">З цивільного життя: заявка → співбесіда → ВЛК → БЗВП 45 днів → посада.</p>
       </div>
     </div>
-    <div class="vacs">
-      <article class="vac">
-        <div class="vac__media"><svg class="icon"><use href="#i-track"/></svg></div>
-        <div class="vac__body">
-          <span class="vac__dir">Механізовані підрозділи</span>
-          <h3 class="vac__title">Стрілець / кулеметник механізованого відділення</h3>
-          <div class="badges"><span class="badge">Без досвіду</span></div>
-          <ul class="vac__meta">
-            <li><span>Навчання</span><span>БЗВП 45 днів, далі підготовка за посадою та злагодження з підрозділом.</span></li>
-            <li><span>Виплати</span><span>від 30 000 грн на місяць, більше за виконання бойових завдань (за нормами МОУ).</span></li>
-          </ul>
-          <a class="link-arrow" href="#">Детальніше <svg class="icon"><use href="#i-arrow"/></svg></a>
-        </div>
+    <div class="offers">
+      <article class="offer">
+        <svg class="icon offer__icon" aria-hidden="true"><use href="#i-track"/></svg>
+        <p class="offer__dir">Механізовані підрозділи</p>
+        <h3 class="offer__title">Стрілець / кулеметник механізованого відділення</h3>
+        <div class="badges"><span class="badge">Без досвіду</span></div>
+        <p class="offer__pay">до 483&#160;040 <span class="pay-unit">грн/міс</span></p>
+        <p class="offer__once">одноразово до 26&#160;624 грн — допомога після укладення першого контракту</p>
+        <ul class="offer__perks">
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>БЗВП 45 днів, далі підготовка за посадою та злагодження з підрозділом</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Бойова підготовка у складі механізованого відділення</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Команда, де кожен прикриває кожного</li>
+        </ul>
+        <p class="offer__note">Суми орієнтовні, залежать від умов виконання завдань.</p>
+        <a class="btn btn--solid" href="?pos=%D0%A1%D1%82%D1%80%D1%96%D0%BB%D0%B5%D1%86%D1%8C%20%2F%20%D0%BA%D1%83%D0%BB%D0%B5%D0%BC%D0%B5%D1%82%D0%BD%D0%B8%D0%BA%20%D0%BC%D0%B5%D1%85%D0%B0%D0%BD%D1%96%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%BE%D0%B3%D0%BE%20%D0%B2%D1%96%D0%B4%D0%B4%D1%96%D0%BB%D0%B5%D0%BD%D0%BD%D1%8F#form">Подати заявку <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </article>
-      <article class="vac">
-        <div class="vac__media"><svg class="icon"><use href="#i-target"/></svg></div>
-        <div class="vac__body">
-          <span class="vac__dir">БпЛА</span>
-          <h3 class="vac__title">Оператор БпЛА</h3>
-          <div class="badges"><span class="badge badge--gold">Переведення</span><span class="badge">Без досвіду</span></div>
-          <ul class="vac__meta">
-            <li><span>Навчання</span><span>БЗВП 45 днів (для новачків), далі фаховий курс оператора та тренування в підрозділі.</span></li>
-            <li><span>Виплати</span><span>від 30 000 грн на місяць, більше за виконання бойових завдань (за нормами МОУ).</span></li>
-          </ul>
-          <a class="link-arrow" href="#">Детальніше <svg class="icon"><use href="#i-arrow"/></svg></a>
-        </div>
+      <article class="offer">
+        <svg class="icon offer__icon" aria-hidden="true"><use href="#i-target"/></svg>
+        <p class="offer__dir">БпЛА</p>
+        <h3 class="offer__title">Оператор БпЛА</h3>
+        <div class="badges"><span class="badge badge--gold">Переведення</span><span class="badge">Без досвіду</span></div>
+        <p class="offer__pay">до 292&#160;674 <span class="pay-unit">грн/міс</span></p>
+        <p class="offer__once">одноразово до 26&#160;624 грн — допомога після укладення першого контракту</p>
+        <ul class="offer__perks">
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Фаховий курс оператора БпЛА та тренування в підрозділі</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Сучасні безпілотні системи: розвідка й ударні дрони</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Технологічна спеціальність із перспективою стати командиром екіпажу</li>
+        </ul>
+        <p class="offer__note">Суми орієнтовні, залежать від умов виконання завдань.</p>
+        <a class="btn btn--solid" href="?pos=%D0%9E%D0%BF%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80%20%D0%91%D0%BF%D0%9B%D0%90#form">Подати заявку <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </article>
-      <article class="vac">
-        <div class="vac__media"><svg class="icon"><use href="#i-cpu"/></svg></div>
-        <div class="vac__body">
-          <span class="vac__dir">Тех / ІТ · зв’язок</span>
-          <h3 class="vac__title">Фахівець зв’язку (телефоніст / радіотелефоніст)</h3>
-          <div class="badges"><span class="badge badge--gold">Переведення</span></div>
-          <ul class="vac__meta">
-            <li><span>Навчання</span><span>БЗВП 45 днів (для новачків), далі підготовка за спеціальністю.</span></li>
-            <li><span>Виплати</span><span>від 30 000 грн на місяць, більше за виконання бойових завдань (за нормами МОУ).</span></li>
-          </ul>
-          <a class="link-arrow" href="#">Детальніше <svg class="icon"><use href="#i-arrow"/></svg></a>
-        </div>
+      <article class="offer">
+        <svg class="icon offer__icon" aria-hidden="true"><use href="#i-track"/></svg>
+        <p class="offer__dir">Механізовані підрозділи</p>
+        <h3 class="offer__title">Навідник-оператор / командир бойової машини</h3>
+        <p class="offer__pay">до 484&#160;435 <span class="pay-unit">грн/міс</span></p>
+        <p class="offer__once">одноразово до 29&#160;952 грн — допомога після укладення першого контракту</p>
+        <ul class="offer__perks">
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>БЗВП 45 днів (для новачків), далі підготовка за спеціальністю</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Робота з озброєнням і технікою бойової машини</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Сержантська посада — шлях до командування відділенням</li>
+        </ul>
+        <p class="offer__note">Суми орієнтовні, залежать від умов виконання завдань.</p>
+        <a class="btn btn--solid" href="?pos=%D0%9D%D0%B0%D0%B2%D1%96%D0%B4%D0%BD%D0%B8%D0%BA-%D0%BE%D0%BF%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80%20%2F%20%D0%BA%D0%BE%D0%BC%D0%B0%D0%BD%D0%B4%D0%B8%D1%80%20%D0%B1%D0%BE%D0%B9%D0%BE%D0%B2%D0%BE%D1%97%20%D0%BC%D0%B0%D1%88%D0%B8%D0%BD%D0%B8#form">Подати заявку <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </article>
+      <article class="offer">
+        <svg class="icon offer__icon" aria-hidden="true"><use href="#i-track"/></svg>
+        <p class="offer__dir">Механізовані підрозділи</p>
+        <h3 class="offer__title">Стрілець-вогнеметник / гранатометник</h3>
+        <p class="offer__pay">до 483&#160;040 <span class="pay-unit">грн/міс</span></p>
+        <p class="offer__once">одноразово до 26&#160;624 грн — допомога після укладення першого контракту</p>
+        <ul class="offer__perks">
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>БЗВП 45 днів (для новачків), далі підготовка за спеціальністю</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Вогнева підтримка відділення: гранатомети та вогнеметні засоби</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Сильна команда і взаємовиручка в бою</li>
+        </ul>
+        <p class="offer__note">Суми орієнтовні, залежать від умов виконання завдань.</p>
+        <a class="btn btn--solid" href="?pos=%D0%A1%D1%82%D1%80%D1%96%D0%BB%D0%B5%D1%86%D1%8C-%D0%B2%D0%BE%D0%B3%D0%BD%D0%B5%D0%BC%D0%B5%D1%82%D0%BD%D0%B8%D0%BA%20%2F%20%D0%B3%D1%80%D0%B0%D0%BD%D0%B0%D1%82%D0%BE%D0%BC%D0%B5%D1%82%D0%BD%D0%B8%D0%BA#form">Подати заявку <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </article>
+      <article class="offer">
+        <svg class="icon offer__icon" aria-hidden="true"><use href="#i-heart"/></svg>
+        <p class="offer__dir">Медицина</p>
+        <h3 class="offer__title">Бойовий медик</h3>
+        <p class="offer__pay">до 484&#160;233 <span class="pay-unit">грн/міс</span></p>
+        <p class="offer__once">одноразово до 29&#160;952 грн — допомога після укладення першого контракту</p>
+        <ul class="offer__perks">
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>БЗВП 45 днів (для новачків), далі підготовка з тактичної медицини</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Навички, що рятують життя побратимів</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Відповідальна і шанована роль у підрозділі</li>
+        </ul>
+        <p class="offer__note">Суми орієнтовні, залежать від умов виконання завдань.</p>
+        <a class="btn btn--solid" href="?pos=%D0%91%D0%BE%D0%B9%D0%BE%D0%B2%D0%B8%D0%B9%20%D0%BC%D0%B5%D0%B4%D0%B8%D0%BA#form">Подати заявку <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </article>
+      <article class="offer">
+        <svg class="icon offer__icon" aria-hidden="true"><use href="#i-track"/></svg>
+        <p class="offer__dir">Механізовані підрозділи · техніка</p>
+        <h3 class="offer__title">Механік-водій / водій</h3>
+        <p class="offer__pay">до 293&#160;040 <span class="pay-unit">грн/міс</span></p>
+        <p class="offer__once">одноразово до 26&#160;624 грн — допомога після укладення першого контракту</p>
+        <ul class="offer__perks">
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>БЗВП 45 днів (для новачків), далі підготовка за спеціальністю</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Водійський і технічний досвід — твоя перевага</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Відповідальна роль: техніка має бути там, де вона потрібна</li>
+        </ul>
+        <p class="offer__note">Суми орієнтовні, залежать від умов виконання завдань.</p>
+        <a class="btn btn--solid" href="?pos=%D0%9C%D0%B5%D1%85%D0%B0%D0%BD%D1%96%D0%BA-%D0%B2%D0%BE%D0%B4%D1%96%D0%B9%20%2F%20%D0%B2%D0%BE%D0%B4%D1%96%D0%B9#form">Подати заявку <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </article>
     </div>
+    <div class="offers__more">
+      <a class="btn btn--solid btn--lg" href="vakansii.html">Знайти вакансію <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+    <details class="pay-how">
+      <summary>Як рахуємо</summary>
+      <p>Сума «до … грн/міс» — орієнтовний місячний максимум: базове грошове забезпечення за наказом МОУ №260 і бойові виплати за постановою КМУ №768 від 12.06.2026, у межах 460&#160;000 грн на місяць. Для картки взято найменший такий максимум серед посад, які вона охоплює, щоб цифра була правдивою для кожної з них. Рядок «одноразово до …» — допомога після укладення першого контракту. Суми орієнтовні, залежать від умов виконання завдань, посади та звання.</p>
+    </details>
     <div class="vacs__alt">
       <span>Служите в іншій частині? <a href="#transfer">Як перевестися в «Арес»</a></span>
       <span>Цивільний технічний фахівець? <a href="abroad.html#roles">Ролі для ІТ та інженерів</a></span>
@@ -483,6 +537,10 @@
         <p>Лише два поля. Ми зв’яжемося з вами.</p>
         <!-- item 27: строк відповіді не публікуємо. -->
         <form class="form" id="szch-form" novalidate>
+          <p class="form__pos" id="form-pos" hidden>
+            <span class="lbl" id="form-pos-label">Посада в заявці</span>
+            <strong id="form-pos-name"></strong>
+          </p>
           <div class="field">
             <label for="f-name">Ім’я або позивний <small>— можна несправжнє</small></label>
             <input id="f-name" name="name" autocomplete="off" placeholder="Напр.: Андрій або «Сокіл»" required>
@@ -553,7 +611,7 @@
           <li><a href="szch.html">Повернення з СЗЧ</a></li>
           <li><a href="abroad.html">За кордоном</a></li>
           <li><a href="#faq-family">Для рідних</a></li>
-          <li><a href="#vacancies">Вакансії</a></li>
+          <li><a href="vakansii.html">Вакансії</a></li>
           <li><a href="#resources">Ресурси</a></li>
           <li><a href="#transfer">Переведення</a></li>
           <li><a href="#about">Про батальйон</a></li>

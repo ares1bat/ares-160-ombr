@@ -19,7 +19,8 @@
 ## Сторінки · Pages
 | Сторінка | Зміст |
 |---|---|
-| [index.html](https://ares1bat.github.io/ares-160-ombr/) | Головна: три шляхи (СЗЧ / в Україні / з-за кордону), вакансії, про батальйон, ресурси та можливості, історії, FAQ, форма заявки |
+| [index.html](https://ares1bat.github.io/ares-160-ombr/) | Головна: три шляхи (СЗЧ / в Україні / з-за кордону), шість пропозицій посад, про батальйон, ресурси та можливості, історії, FAQ, форма заявки |
+| [vakansii.html](https://ares1bat.github.io/ares-160-ombr/vakansii.html) | Знайти вакансію: пошук і фільтри типів відкритих посад. Машиночитна копія — [vacancies.json](https://ares1bat.github.io/ares-160-ombr/vacancies.json), опис для агентів — [llms.txt](https://ares1bat.github.io/ares-160-ombr/llms.txt) |
 | [szch.html](https://ares1bat.github.io/ares-160-ombr/szch.html) | Повернення з СЗЧ: звернення батальйону, страхи → відповіді, 5 кроків, FAQ, анонімна заявка, гаряча лінія МОУ **1512** |
 | [abroad.html](https://ares1bat.github.io/ares-160-ombr/abroad.html) | Долучитись перебуваючи за кордоном: маршрут через Український легіон, вимоги, документи, FAQ, офіційна форма [legion.army.gov.ua](https://legion.army.gov.ua/?utm_source=ares-site&utm_medium=referral&utm_campaign=ares-160&utm_content=readme-pages#join) |
 | [privacy.html](https://ares1bat.github.io/ares-160-ombr/privacy.html) | Політика конфіденційності: які дані збирає анонімна заявка, куди вони потрапляють, як попросити їх видалити |
@@ -51,7 +52,7 @@ html-validate іде від пресета recommended. Вимкнені лиш�
 
 ## Структура · Layout
 ~~~
-index.html · szch.html · abroad.html · privacy.html · 404.html
+index.html · vakansii.html · szch.html · abroad.html · privacy.html · 404.html · vacancies.json · llms.txt
 assets/css/   style.css, v2.css
 assets/js/    main.js
 assets/fonts/ Oswald, Inter
@@ -72,6 +73,10 @@ assets/img/   шеврон, фони
 <sub>Частина екосистеми [«Арес»](https://github.com/ares1bat) · база знань — [ares-docs](https://github.com/ares1bat/ares-docs) · бренд — [ares-brand](https://github.com/ares1bat/ares-brand). © Проєкт «Арес», усі права застережено.</sub>
 
 ## Зміни
+
+### 16.12.2026
+- Головна: шість карток посад із сумою «до» і кнопкою «Знайти вакансію».
+- Нова сторінка `vakansii.html`, файл `vacancies.json` і `llms.txt`. У картках — статичний HTML і JSON-LD JobPosting.
 
 ### 14.10.2026
 - Прибрано польську та англійську сторінки (`pl/`, `en/`) і перемикач мов UA/PL/EN.

@@ -48,11 +48,13 @@ jobs:
             --include-fragments=anchor-only
             --config .github/lychee.toml
             index.html
+            vakansii.html
             szch.html
             abroad.html
             privacy.html
             assets/css/style.css
             assets/css/v2.css
+            assets/css/vakansii.css
 
       - name: Content guard self-test
         run: python3 scripts/content_guard.py --self-test
@@ -81,6 +83,7 @@ jobs:
             --timeout 20
             --config .github/lychee.toml
             index.html
+            vakansii.html
             szch.html
             abroad.html
             privacy.html

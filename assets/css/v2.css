@@ -146,3 +146,36 @@ body.home .hero h1 > span{white-space:nowrap}
 .lead-link{color:var(--gold-2);text-decoration:underline;text-decoration-color:rgba(251,211,115,.55);text-decoration-thickness:1px;text-underline-offset:.2em;transition:color .2s,text-decoration-color .2s}
 .lead-link:hover{color:#FFE7B0;text-decoration-color:currentColor}
 .lead-link:focus-visible{outline:2px solid var(--gold-2);outline-offset:3px;border-radius:2px}
+/* Картки пропозицій у блоці вакансій на головній. */
+.offers{display:grid;grid-template-columns:1fr;gap:16px}
+.offer{position:relative;display:flex;flex-direction:column;height:100%;min-width:0;padding:22px 20px 18px;border-radius:16px;border:1px solid rgba(234,154,50,.28);background:
+  radial-gradient(120% 80% at 100% 0%, rgba(181,14,16,.32), transparent 48%),
+  linear-gradient(180deg,#1c1612 0%,#121316 46%,#101114 100%);overflow:hidden}
+.offer::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,var(--red-2),var(--gold))}
+.offer__icon{position:absolute;right:14px;top:16px;width:46px;height:46px;color:rgba(234,154,50,.28);stroke-width:1.2}
+.offer__dir{margin:0;padding-right:52px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.offer__title{margin:10px 0 0;padding-right:40px;font-family:var(--display);font-weight:600;font-size:clamp(22px,2.2vw,26px);line-height:1.12;text-transform:uppercase}
+.offer .badges{margin:12px 0 0}
+.offer__pay{margin:14px 0 0;font-family:var(--display);font-weight:650;font-size:clamp(28px,2.35vw,38px);line-height:1.05;letter-spacing:.01em;color:var(--gold-2)}
+.pay-unit{white-space:nowrap}
+.offer__once{margin:8px 0 0;color:#F0D7A4;font-size:15px;line-height:1.4}
+.offer__perks{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}
+.offer__perks li{display:flex;gap:8px;align-items:flex-start;color:#E6E8EC;font-size:14.5px;line-height:1.4}
+.offer__perks .icon{width:16px;height:16px;margin-top:2px;color:var(--gold)}
+.offer__note{margin:14px 0 0;color:#C5CAD1;font-size:12.5px;line-height:1.45}
+.offer .btn{width:100%;margin-top:auto;padding-top:16px}
+.offers__more{display:flex;justify-content:center;margin-top:26px}
+.offers__more .btn{min-width:min(100%,340px)}
+.btn--solid{background:linear-gradient(180deg,#F6C56A,#E0922A);color:#1A1004;border-color:transparent;box-shadow:0 12px 28px -14px rgba(234,154,50,.9)}
+.btn--solid:hover{transform:translateY(-1px);background:linear-gradient(180deg,#FFD88A,#EA9A32);color:#1A1004}
+.btn--solid:focus-visible,.offer a:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.pay-how{margin-top:18px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.03);padding:0 16px}
+.pay-how summary{cursor:pointer;min-height:48px;padding:14px 0;font-weight:700;color:var(--gold-2)}
+.pay-how summary:focus-visible{outline:2px solid var(--gold-2);outline-offset:3px}
+.pay-how p{margin:0 0 16px;color:#C5CAD1;font-size:14.5px;line-height:1.55}
+.form__pos{grid-column:1/-1;margin:0;padding:12px 14px;border-radius:10px;border:1px solid rgba(234,154,50,.45);background:rgba(234,154,50,.08)}
+.form__pos[hidden]{display:none}
+.form__pos .lbl{display:block;color:var(--muted);font-size:13px}
+.form__pos strong{display:block;margin-top:2px;color:var(--gold-2);font-weight:700}
+@media (min-width:720px){.offers{grid-template-columns:1fr 1fr}}
+@media (min-width:1100px){.offers{grid-template-columns:1fr 1fr 1fr}}
