@@ -17,7 +17,7 @@
   var kindInput = document.getElementById("kind");
   var sortInput = document.getElementById("sort");
   var hotInput = document.getElementById("hot");
-  var knownPay = { "100000": 1, "300000": 1, "500000": 1 };
+  var knownPay = { "100000": 1, "300000": 1, "460000": 1 };
   var knownKind = { "бойова": 1, "забезпечення": 1 };
 
   function norm(value) {

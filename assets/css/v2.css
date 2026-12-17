@@ -16,6 +16,7 @@
 .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
 .fact{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
 .fact b{display:block;font-family:var(--display);font-size:30px;color:var(--gold-2);line-height:1.1}
+.fact b.fact__long{font-size:clamp(18px,1.7vw,24px);line-height:1.15;text-wrap:balance}
 .fact p{color:var(--muted);font-size:14.5px;margin:10px 0 0}
 .src{font-size:.78em;color:var(--steel);text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
 .note{color:var(--muted);font-size:14px;margin:22px 0 0}
