@@ -1,0 +1,110 @@
+/* Презентація 160 ОМБр у секції «Механізований батальйон». */
+.about-intro{max-width:820px;margin-bottom:clamp(22px,3vw,36px)}
+.about-intro .lead{max-width:760px}
+.about-intro+.brigade+.about{margin-top:clamp(28px,4vw,52px)}
+
+.brigade{
+  border:1px solid var(--line-2);
+  border-radius:18px;
+  background:linear-gradient(180deg,#141618 0%,#0c0d0f 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.04);
+  overflow:hidden;
+}
+.brigade__viewport{outline:none}
+.brigade__viewport:focus-visible{outline:2px solid var(--gold-2);outline-offset:-2px}
+.brigade.is-ready .brigade__viewport{
+  max-height:min(680px,calc(100svh - 180px));
+  overflow:auto;
+  touch-action:pan-y;
+  scrollbar-color:rgba(234,154,50,.45) transparent;
+}
+.brigade__slide{
+  display:grid;
+  grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);
+  min-height:480px;
+}
+.brigade__slide+.brigade__slide{border-top:1px solid var(--line)}
+.brigade.is-ready .brigade__slide{display:none;border-top:0}
+.brigade.is-ready .brigade__slide.is-on{display:grid}
+.brigade__media{position:relative;min-height:280px;background:#101216;overflow:hidden}
+.brigade__media img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.brigade__media--mark,.brigade__media--ares{display:grid;place-items:center}
+.brigade__media--mark{
+  background:
+    radial-gradient(460px 340px at 50% 46%, rgba(42,92,165,.5), transparent 70%),
+    #10141c;
+}
+.brigade__media--ares{
+  background:
+    radial-gradient(420px 300px at 50% 42%, rgba(217,19,19,.32), transparent 68%),
+    #0d0e10;
+}
+.brigade__media--mark img,.brigade__media--ares img{
+  position:static;width:min(320px,72%);height:auto;max-height:420px;object-fit:contain;
+  filter:drop-shadow(0 24px 40px rgba(0,0,0,.55));
+}
+.brigade__copy{
+  display:flex;flex-direction:column;justify-content:center;
+  padding:clamp(22px,3vw,40px);min-width:0;
+}
+.brigade__kicker{
+  margin:0;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);
+}
+.brigade__copy h3{
+  font-family:var(--display);font-weight:600;text-transform:uppercase;
+  font-size:clamp(28px,3vw,42px);line-height:1.05;letter-spacing:.01em;margin:10px 0 14px;
+}
+.brigade__copy p{margin:0;color:#D5D8DE;font-size:16.5px;line-height:1.55}
+.brigade__copy p+p{margin-top:12px}
+.brigade__stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}
+.brigade__stat{
+  padding:12px 12px 11px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid var(--line);
+}
+.brigade__stat b{
+  display:block;font-family:var(--display);font-size:28px;line-height:1;color:var(--gold-2);font-weight:600;
+}
+.brigade__stat span{display:block;margin-top:6px;color:var(--muted);font-size:13.5px;line-height:1.35}
+.brigade__ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.brigade__ctas .btn{height:48px}
+.brigade__more{margin-top:14px}
+.brigade__bar{
+  display:flex;align-items:center;gap:8px;
+  padding:10px 12px 12px;border-top:1px solid var(--line);
+  background:#101214;
+}
+.brigade__meter{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px}
+.brigade__progress{height:3px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden}
+.brigade__progress span{display:block;height:100%;width:14.28%;background:linear-gradient(90deg,var(--red-2),var(--gold));border-radius:inherit;transition:width .35s ease}
+.brigade__row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brigade__count{margin:0;flex:none;white-space:nowrap;font-family:var(--display);font-size:16px;letter-spacing:.08em;color:var(--gold-2);font-variant-numeric:tabular-nums}
+.brigade__dots{display:flex;align-items:center;gap:0}
+.brigade__dot{
+  width:32px;height:32px;border:0;padding:0;background:transparent;cursor:pointer;display:grid;place-items:center;
+}
+.brigade__dot::before{content:"";width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.32);transition:width .2s,background .2s}
+.brigade__dot[aria-selected="true"]::before{width:18px;border-radius:99px;background:var(--gold-2)}
+.brigade__dot:focus-visible{outline:2px solid var(--gold-2);outline-offset:1px;border-radius:8px}
+.brigade__source{margin:0;padding:0 18px 14px;color:var(--dim);font-size:13px}
+@media (prefers-reduced-motion:no-preference){
+  .brigade.is-ready .brigade__slide.is-on .brigade__copy{animation:brigade-in .42s ease both}
+}
+@keyframes brigade-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){
+  .brigade__progress span{transition:none}
+}
+@media (max-width:860px){
+  .brigade.is-ready .brigade__viewport{max-height:none;overflow:visible}
+  .brigade__bar{gap:4px;padding-left:8px;padding-right:8px}
+  .brigade__dot{width:26px}
+  .brigade__slide{grid-template-columns:1fr;min-height:0}
+  .brigade__media{min-height:220px;aspect-ratio:16/10}
+  .brigade__media img{position:absolute}
+  .brigade__media--mark,.brigade__media--ares{aspect-ratio:16/11;min-height:220px}
+  .brigade__media--mark img,.brigade__media--ares img{position:static;max-height:240px;width:min(220px,58%)}
+  .brigade__copy h3{font-size:clamp(26px,7vw,34px)}
+  .brigade__stat b{font-size:24px}
+  .brigade__ctas .btn{width:100%}
+}
+@media (max-width:420px){
+  .brigade__dot{width:28px}
+}
