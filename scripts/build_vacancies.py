@@ -327,8 +327,10 @@ def render_page(positions: list[dict]) -> str:
 <meta name="twitter:title" content="Знайти вакансію · 1 МБ «Арес» 160 ОМБр">
 <meta name="twitter:description" content="{esc(desc)}">
 <meta name="twitter:image" content="{SITE}/assets/img/og-ares.png">
-<link rel="icon" href="assets/img/favicon.png">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="assets/img/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
 <link rel="preload" href="assets/fonts/Oswald.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="assets/css/style.css">
 <link rel="stylesheet" href="assets/css/v2.css?v=11">
@@ -514,7 +516,6 @@ def render_page(positions: list[dict]) -> str:
     </div>
     <div class="footer__bottom">
       <span>© 2026 1 МБ «Арес» 160 ОМБр · <a href="privacy.html">Політика конфіденційності</a> · <a href="llms.txt">llms.txt</a></span>
-      <span>Демо-версія сайту</span>
     </div>
   </div>
 </footer>
@@ -550,13 +551,18 @@ def assert_safe(page: str, positions: list[dict]) -> None:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--import", dest="source", type=Path, help="fuller export to clean into vacancies.json")
+    parser.add_argument(
+        "--rewrite-json",
+        action="store_true",
+        help="rewrite vacancies.json page/apply URLs from the current SITE constant",
+    )
     args = parser.parse_args(argv)
     source = args.source or PUBLIC_JSON
     if not source.is_file():
         print(f"missing {source}", file=sys.stderr)
         return 1
     positions = load_positions(source)
-    if args.source or not PUBLIC_JSON.is_file():
+    if args.source or args.rewrite_json or not PUBLIC_JSON.is_file():
         write_public_json(positions)
     page = render_page(positions)
     assert_safe(page, positions)

@@ -42,21 +42,30 @@ python3 -m http.server 8765   # у корені репозиторію
 | Перевірка | Роль |
 |---|---|
 | `site-checks` | Блокує. HTML ([html-validate](.github/htmlvalidate.json)) і внутрішні посилання та якорі (lychee, offline). Точне ім’я required status check — `site-checks`. |
-| `external-links` | Звіт. Зовнішні URL не валять збірку: частина держсайтів віддає 403 ботам (наприклад `lfrecruiting.mil.gov.ua`). |
-| `content-guard` | Звіт, поки в job стоїть `continue-on-error: true`. Падає, якщо в HTML є `noindex` (навіть у коментарі), видимі чернетки (`class="tbd"` поза коментарями, `[уточнити`, `заглушка`, `чернетка` і форми на `чернетк…`, `не публікувати`) або `href="#"`. |
+| `external-links` | Блокує. Звичайні зовнішні URL перевіряються зі строгим списком статусів. Хости `.gov.ua` і посилання Google Maps перевіряються окремо: HTTP 403 від бот-фільтра вважається досяжним, 404 і інші помилки як і раніше валять перевірку. |
+| `content-guard` | Блокує. Падає, якщо в HTML є `noindex` (навіть у коментарі), крім навмисного `noindex` у `404.html`; видимі чернетки (`class="tbd"` поза коментарями, `[уточнити`, `заглушка`, `чернетка` і форми на `чернетк…`, `не публікувати`) або `href="#"`. |
 | `lighthouse` | Звіт, mobile. Пороги: SEO ≥ 0.9, accessibility ≥ 0.9. |
 
 html-validate іде від пресета recommended. Вимкнені лише правила, які поточні сторінки свідомо не виконують: нижній регістр `<!doctype html>`, кілька inline-стилів, title довший за 70 символів, пробіли в телефонних номерах, `<input>` без `type` (тип і так `text`), мобільне `<nav>` без окремого `aria-label`, пропуск рівня заголовка (h1→h3 у смузі довіри, h2→h4 в підвалі).
 
-Щоб зробити content guard блокуючим: у job `content-guard` змінити `continue-on-error: true` на `false`. Після цього в правилах гілки `main` додати обов’язкову перевірку з точним іменем **`content-guard`**. Блокуюча перевірка, яку варто вимагати вже зараз, має точне ім’я **`site-checks`**.
+Блокуючі перевірки: **`site-checks`**, **`content-guard`**, **`external-links`**. `lighthouse` лишається звітом.
 
 ## Структура · Layout
 ~~~
 index.html · vakansii.html · szch.html · abroad.html · privacy.html · 404.html · vacancies.json · llms.txt
+favicon.ico · site.webmanifest
 assets/css/   style.css, v2.css
 assets/js/    main.js
 assets/fonts/ Oswald, Inter
 assets/img/   шеврон, фони
+scripts/      build_vacancies.py, content_guard.py, set_domain.py
+~~~
+
+Власний домен підключається окремим кроком і зараз **не** змінює адресу `https://ares1bat.github.io/ares-160-ombr/`:
+
+~~~bash
+python3 scripts/set_domain.py --dry-run example.com.ua
+python3 scripts/set_domain.py example.com.ua
 ~~~
 
 ## Статус · Status
@@ -73,6 +82,12 @@ assets/img/   шеврон, фони
 <sub>Частина екосистеми [«Арес»](https://github.com/ares1bat) · база знань — [ares-docs](https://github.com/ares1bat/ares-docs) · бренд — [ares-brand](https://github.com/ares1bat/ares-brand). © Проєкт «Арес», усі права застережено.</sub>
 
 ## Зміни
+
+### 21.12.2026
+- Прибрано позначку «Демо-версія сайту» з підвалу всіх сторінок і з надзаголовка `privacy.html`.
+- Додано `favicon.ico` і `site.webmanifest` з відносними шляхами до іконок.
+- CI: `content-guard` не вважає помилкою навмисний `noindex` у `404.html`; `external-links` приймає HTTP 403 лише для `.gov.ua` і Google Maps. Обидві перевірки блокуючі.
+- Додано `scripts/set_domain.py` для перемикання на власний домен одним кроком. Поточні URL GitHub Pages не змінювались.
 
 ### 16.12.2026
 - Головна: шість карток посад із сумою «до» і кнопкою «Знайти вакансію».
