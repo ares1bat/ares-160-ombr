@@ -70,18 +70,21 @@ python3 scripts/set_domain.py example.com.ua
 
 ## Статус · Status
 - v3 онлайн на GitHub Pages (гілка `main`, корінь).
-- Анонімна заявка (СЗЧ) відкриває WhatsApp +380 99 064 15 65 або поштову програму (лист на ares.1bat@gmail.com) з уже заповненим текстом; надсилає її сам користувач, сайт нічого не зберігає.
+- Анонімна заявка (СЗЧ) відкриває WhatsApp +380 99 064 15 65 або поштову програму (лист на info@1mb160ombr.army) з уже заповненим текстом; надсилає її сам користувач, сайт нічого не зберігає.
 - Сайт відкритий для пошуковиків: мета-тег `noindex` знято.
 - Підготовлені формулювання внесено на сторінки. Строк відповіді, години контактів, соцмережі, власний домен, підпис фону, відео батальйону й обіцянка щодо завдань після повернення на сайт не виведені.
 
 ## Як долучитися · Contributing
-Див. [CONTRIBUTING](https://github.com/ares1bat/.github/blob/main/CONTRIBUTING.md) і [SECURITY](https://github.com/ares1bat/.github/blob/main/SECURITY.md). Контакти: ares.1bat@gmail.com · [@Ares160ombr](https://t.me/Ares160ombr).
+Див. [CONTRIBUTING](https://github.com/ares1bat/.github/blob/main/CONTRIBUTING.md) і [SECURITY](https://github.com/ares1bat/.github/blob/main/SECURITY.md). Контакти: info@1mb160ombr.army · [@Ares160ombr](https://t.me/Ares160ombr).
 
 > Ми ніколи не просимо гроші за повернення чи вступ. Перша розмова — анонімна.
 
 <sub>Частина екосистеми [«Арес»](https://github.com/ares1bat) · база знань — [ares-docs](https://github.com/ares1bat/ares-docs) · бренд — [ares-brand](https://github.com/ares1bat/ares-brand). © Проєкт «Арес», усі права застережено.</sub>
 
 ## Зміни
+
+### 22.12.2026
+- Контактна пошта сайту оновлена на `info@1mb160ombr.army` у підвалах, формах, політиці конфіденційності, `llms.txt` і JSON-LD. Пошту додано там, де є блоки зв’язку без e-mail: FAQ, звернення батальйону, сторінка «За кордоном», перелік вакансій.
 
 ### 21.12.2026
 - Прибрано позначку «Демо-версія сайту» з підвалу всіх сторінок і з надзаголовка `privacy.html`.

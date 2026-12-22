@@ -6,7 +6,7 @@
 
 ## Вакансії
 
-- [Знайти вакансію](https://1mb160ombr.army/vakansii.html): повний публічний перелік типів відкритих посад. Кожна посада — окремий якір `#ares-001` … у статичному HTML і в JSON-LD JobPosting (hiringOrganization, datePosted, validThrough, employmentType FULL_TIME, directApply, applicantLocationRequirements — Україна, baseSalary UAH MONTH).
+- [Знайти вакансію](https://1mb160ombr.army/vakansii.html): повний публічний перелік типів відкритих посад. Кожна посада — окремий якір `#ares-001` … у статичному HTML і в JSON-LD JobPosting (hiringOrganization, applicationContact з e-mail, datePosted, validThrough, employmentType FULL_TIME, directApply, applicantLocationRequirements — Україна, baseSalary UAH MONTH).
 - [vacancies.json](https://1mb160ombr.army/vacancies.json): ті самі типи посад машиночитно. Поля суми: `gz_base` (базове грошове забезпечення), `gz_max_month` (орієнтовний місячний максимум «до»), `gz_once_max` (одноразова допомога після укладення першого контракту).
 - [Головна, блок посад](https://1mb160ombr.army/#vacancies): шість пропозицій із кнопкою на повний перелік.
 
@@ -30,7 +30,7 @@
 ## Контакти
 
 - Telegram: https://t.me/Ares160ombr
-- E-mail: ares.1bat@gmail.com
+- E-mail: info@1mb160ombr.army
 - Телефон / WhatsApp: +380 99 064 15 65
 - Гаряча лінія МОУ: 1512
 
