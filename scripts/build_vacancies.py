@@ -360,7 +360,7 @@ def render_page(positions: list[dict]) -> str:
 <link rel="manifest" href="site.webmanifest">
 <link rel="preload" href="assets/fonts/Oswald.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="assets/css/style.css">
-<link rel="stylesheet" href="assets/css/v2.css?v=11">
+<link rel="stylesheet" href="assets/css/v2.css?v=12">
 <link rel="stylesheet" href="assets/css/vakansii.css?v=3">
 <!-- Без сторонніх скриптів аналітики/пікселів. -->
 </head>

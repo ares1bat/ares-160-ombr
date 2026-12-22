@@ -59,7 +59,8 @@
 .stories__note{margin:22px 0 0;color:var(--dim);font-size:14.5px;max-width:720px}
 .footer li{overflow-wrap:anywhere}
 .resources__apps{margin-bottom:20px}
-.fact a,.note a{color:var(--gold-2);text-decoration:underline;text-underline-offset:2px}
+.fact a,.note a,.lead a,.faq .ans a,.step p a,.fears__foot a{color:var(--gold-2);text-decoration:underline;text-underline-offset:2px}
+.appeal .note{margin-top:14px}
 /* Три рівні плитки шляху на першому екрані. */
 body.home .hero h1{font-size:clamp(44px,4.55vw,66px)}
 body.home .hero__sub{max-width:640px}
