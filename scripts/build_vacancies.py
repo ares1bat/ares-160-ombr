@@ -29,7 +29,7 @@ ROOT = Path(__file__).resolve().parents[1]
 PUBLIC_JSON = ROOT / "vacancies.json"
 PAGE = ROOT / "vakansii.html"
 
-SITE = "https://ares1bat.github.io/ares-160-ombr"
+SITE = "https://1mb160ombr.army"
 PAGE_URL = f"{SITE}/vakansii.html"
 ORG_NAME = "1 механізований батальйон «Арес» 160 окремої механізованої бригади Збройних Сил України"
 ORG_SHORT = "1 МБ «Арес» 160 ОМБр"

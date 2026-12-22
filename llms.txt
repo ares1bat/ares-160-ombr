@@ -6,26 +6,26 @@
 
 ## Вакансії
 
-- [Знайти вакансію](https://ares1bat.github.io/ares-160-ombr/vakansii.html): повний публічний перелік типів відкритих посад. Кожна посада — окремий якір `#ares-001` … у статичному HTML і в JSON-LD JobPosting (hiringOrganization, datePosted, validThrough, employmentType FULL_TIME, directApply, applicantLocationRequirements — Україна, baseSalary UAH MONTH).
-- [vacancies.json](https://ares1bat.github.io/ares-160-ombr/vacancies.json): ті самі типи посад машиночитно. Поля суми: `gz_base` (базове грошове забезпечення), `gz_max_month` (орієнтовний місячний максимум «до»), `gz_once_max` (одноразова допомога після укладення першого контракту).
-- [Головна, блок посад](https://ares1bat.github.io/ares-160-ombr/#vacancies): шість пропозицій із кнопкою на повний перелік.
+- [Знайти вакансію](https://1mb160ombr.army/vakansii.html): повний публічний перелік типів відкритих посад. Кожна посада — окремий якір `#ares-001` … у статичному HTML і в JSON-LD JobPosting (hiringOrganization, datePosted, validThrough, employmentType FULL_TIME, directApply, applicantLocationRequirements — Україна, baseSalary UAH MONTH).
+- [vacancies.json](https://1mb160ombr.army/vacancies.json): ті самі типи посад машиночитно. Поля суми: `gz_base` (базове грошове забезпечення), `gz_max_month` (орієнтовний місячний максимум «до»), `gz_once_max` (одноразова допомога після укладення першого контракту).
+- [Головна, блок посад](https://1mb160ombr.army/#vacancies): шість пропозицій із кнопкою на повний перелік.
 
 Орієнтовний місячний максимум «до» на сайті не перевищує 460 000 грн. Бойові виплати рахуються за постановою КМУ №768 від 12.06.2026, базове грошове забезпечення — за наказом МОУ №260. Якщо розрахунок вищий за стелю, показано 460 000 грн; суми нижче цієї межі лишаються без змін. Суми орієнтовні, залежать від умов виконання завдань.
 
-Заявка з посадою: `https://ares1bat.github.io/ares-160-ombr/index.html?pos=` + назва посади + `#form`. Сайт відкриває WhatsApp або лист, нічого не зберігає.
+Заявка з посадою: `https://1mb160ombr.army/index.html?pos=` + назва посади + `#form`. Сайт відкриває WhatsApp або лист, нічого не зберігає.
 
 ## Ресурси
 
 - [Польовий посібник](https://github.com/ares1bat/SurvivalManual-UA/releases/latest): офлайн-додаток «Арес. Посібник виживання» v0.3.1, 23 розділи, демо-збірка APK (не публікація в магазині).
 - [Проєкт «Арес»](https://ares1bat.github.io/Ares-app/): сторінка проєкту «Арес» і польового застосунку v0.3.1 — місія, контакти, статус екосистеми і хронологія.
-- [Головна, блок ресурсів](https://ares1bat.github.io/ares-160-ombr/#resources): ті самі картки на сайті батальйону.
+- [Головна, блок ресурсів](https://1mb160ombr.army/#resources): ті самі картки на сайті батальйону.
 
 ## Сторінки
 
-- [Головна](https://ares1bat.github.io/ares-160-ombr/): три шляхи — повернення з СЗЧ, служба в Україні, вступ з-за кордону.
-- [Повернення з СЗЧ](https://ares1bat.github.io/ares-160-ombr/szch.html): законний шлях, гаряча лінія МОУ 1512.
-- [За кордоном](https://ares1bat.github.io/ares-160-ombr/abroad.html): Український легіон.
-- [Політика конфіденційності](https://ares1bat.github.io/ares-160-ombr/privacy.html).
+- [Головна](https://1mb160ombr.army/): три шляхи — повернення з СЗЧ, служба в Україні, вступ з-за кордону.
+- [Повернення з СЗЧ](https://1mb160ombr.army/szch.html): законний шлях, гаряча лінія МОУ 1512.
+- [За кордоном](https://1mb160ombr.army/abroad.html): Український легіон.
+- [Політика конфіденційності](https://1mb160ombr.army/privacy.html).
 
 ## Контакти
 

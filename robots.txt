@@ -2,7 +2,7 @@ User-agent: *
 Allow: /
 
 # Машиночитний опис вакансій для пошукових систем і AI-агентів:
-# https://ares1bat.github.io/ares-160-ombr/llms.txt
-# https://ares1bat.github.io/ares-160-ombr/vacancies.json
+# https://1mb160ombr.army/llms.txt
+# https://1mb160ombr.army/vacancies.json
 
-Sitemap: https://ares1bat.github.io/ares-160-ombr/sitemap.xml
+Sitemap: https://1mb160ombr.army/sitemap.xml
