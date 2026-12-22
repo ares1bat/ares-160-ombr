@@ -29,10 +29,24 @@
 <link rel="stylesheet" href="assets/css/style.css">
 <link rel="stylesheet" href="assets/css/v2.css?v=12">
 <link rel="stylesheet" href="assets/css/brigade.css?v=3">
-<!-- Без сторонніх скриптів аналітики/пікселів (вимога для сторінок СЗЧ). -->
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '3051305385230275');
+fbq('track', 'PageView');
+</script>
+<!-- End Meta Pixel Code -->
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://1mb160ombr.army/#organization","name":"1 механізований батальйон «Арес» 160 окремої механізованої бригади Збройних Сил України","alternateName":"1 МБ «Арес» 160 ОМБр","url":"https://1mb160ombr.army/","logo":"https://1mb160ombr.army/assets/img/ares-chevron-640.webp","email":"info@1mb160ombr.army","telephone":"+380990641565","contactPoint":{"@type":"ContactPoint","contactType":"recruiting","email":"info@1mb160ombr.army","telephone":"+380990641565","url":"https://1mb160ombr.army/index.html#form","availableLanguage":"Ukrainian"}}</script>
 </head>
 <body class="home">
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=3051305385230275&amp;ev=PageView&amp;noscript=1"></noscript>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-tg" viewBox="0 0 24 24"><path d="M21.4 3.6 2.9 10.8c-1.2.5-1.2 1.6 0 2l4.7 1.5 1.8 5.6c.2.7 1 .9 1.6.4l2.6-2.4 5 3.7c.6.4 1.5.1 1.7-.7l3.1-15c.3-1.2-.8-2-1.9-1.5zM9.6 14.1l8.6-7.7-6.9 9.1-.3 3.2-1.4-4.6z"/></symbol>
@@ -769,6 +783,7 @@
 </nav>
 
 <script src="assets/js/main.js"></script>
+<script src="assets/js/meta-lead.js"></script>
 <script src="assets/js/brigade-deck.js"></script>
 </body>
 </html>

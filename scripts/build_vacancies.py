@@ -362,9 +362,23 @@ def render_page(positions: list[dict]) -> str:
 <link rel="stylesheet" href="assets/css/style.css">
 <link rel="stylesheet" href="assets/css/v2.css?v=12">
 <link rel="stylesheet" href="assets/css/vakansii.css?v=3">
-<!-- Без сторонніх скриптів аналітики/пікселів. -->
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{{if(f.fbq)return;n=f.fbq=function(){{n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)}};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '3051305385230275');
+fbq('track', 'PageView');
+</script>
+<!-- End Meta Pixel Code -->
 </head>
 <body>
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=3051305385230275&amp;ev=PageView&amp;noscript=1"></noscript>
 <a class="skip" href="#job-filters">Перейти до пошуку</a>
 {SPRITE}
 <div class="protobar">
@@ -553,6 +567,7 @@ def render_page(positions: list[dict]) -> str:
 </nav>
 <script type="application/ld+json">{ld}</script>
 <script src="assets/js/main.js"></script>
+<script src="assets/js/meta-lead.js"></script>
 <script src="assets/js/vakansii.js"></script>
 </body>
 </html>
