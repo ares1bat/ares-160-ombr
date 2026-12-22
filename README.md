@@ -1,7 +1,7 @@
 <p align="center"><img src=".github/banner.png" alt="Сайт «Арес»" width="100%"></p>
 
 <p align="center">
-  <a href="https://ares1bat.github.io/ares-160-ombr/"><img alt="Site live" src="https://img.shields.io/badge/site-live-EA9A32?style=for-the-badge&labelColor=0A0602"></a>
+  <a href="https://1mb160ombr.army/"><img alt="Site live" src="https://img.shields.io/badge/site-live-EA9A32?style=for-the-badge&labelColor=0A0602"></a>
   <img alt="Static HTML" src="https://img.shields.io/badge/HTML%2FCSS%2FJS-no%20build-89827D?style=for-the-badge&labelColor=0A0602">
   <img alt="GitHub Pages" src="https://img.shields.io/badge/GitHub%20Pages-main%20%2F%20root-89827D?style=for-the-badge&logo=github&labelColor=0A0602">
   <a href="https://t.me/Ares160ombr"><img alt="Telegram" src="https://img.shields.io/badge/Telegram-@Ares160ombr-BF0201?style=for-the-badge&logo=telegram&logoColor=white&labelColor=0A0602"></a>
@@ -9,7 +9,7 @@
 
 <h3 align="center">🌐 Сайт 1 МБ «Арес» 160 ОМБр · Ares battalion website</h3>
 <p align="center">Рекрутинг, законне повернення з СЗЧ і вступ з-за кордону через Український легіон.<br><i>Recruitment, lawful return from AWOL and joining from abroad via the Ukrainian Legion.</i><br>
-👉 <a href="https://ares1bat.github.io/ares-160-ombr/"><b>ares1bat.github.io/ares-160-ombr</b></a></p>
+👉 <a href="https://1mb160ombr.army/"><b>1mb160ombr.army</b></a></p>
 
 ---
 
@@ -19,12 +19,12 @@
 ## Сторінки · Pages
 | Сторінка | Зміст |
 |---|---|
-| [index.html](https://ares1bat.github.io/ares-160-ombr/) | Головна: три шляхи (СЗЧ / в Україні / з-за кордону), шість пропозицій посад, про батальйон, ресурси та можливості, історії, FAQ, форма заявки |
-| [vakansii.html](https://ares1bat.github.io/ares-160-ombr/vakansii.html) | Знайти вакансію: пошук і фільтри типів відкритих посад. Машиночитна копія — [vacancies.json](https://ares1bat.github.io/ares-160-ombr/vacancies.json), опис для агентів — [llms.txt](https://ares1bat.github.io/ares-160-ombr/llms.txt) |
-| [szch.html](https://ares1bat.github.io/ares-160-ombr/szch.html) | Повернення з СЗЧ: звернення батальйону, страхи → відповіді, 5 кроків, FAQ, анонімна заявка, гаряча лінія МОУ **1512** |
-| [abroad.html](https://ares1bat.github.io/ares-160-ombr/abroad.html) | Долучитись перебуваючи за кордоном: маршрут через Український легіон, вимоги, документи, FAQ, офіційна форма [legion.army.gov.ua](https://legion.army.gov.ua/?utm_source=ares-site&utm_medium=referral&utm_campaign=ares-160&utm_content=readme-pages#join) |
-| [privacy.html](https://ares1bat.github.io/ares-160-ombr/privacy.html) | Політика конфіденційності: які дані збирає анонімна заявка, куди вони потрапляють, як попросити їх видалити |
-| [404.html](https://ares1bat.github.io/ares-160-ombr/404.html) | Сторінка «не знайдено» (`noindex`): посилання на головну, СЗЧ і анонімну заявку. Шляхи абсолютні від `/ares-160-ombr/`, щоб стилі відкривались і з неіснуючої адреси |
+| [index.html](https://1mb160ombr.army/) | Головна: три шляхи (СЗЧ / в Україні / з-за кордону), шість пропозицій посад, про батальйон, ресурси та можливості, історії, FAQ, форма заявки |
+| [vakansii.html](https://1mb160ombr.army/vakansii.html) | Знайти вакансію: пошук і фільтри типів відкритих посад. Машиночитна копія — [vacancies.json](https://1mb160ombr.army/vacancies.json), опис для агентів — [llms.txt](https://1mb160ombr.army/llms.txt) |
+| [szch.html](https://1mb160ombr.army/szch.html) | Повернення з СЗЧ: звернення батальйону, страхи → відповіді, 5 кроків, FAQ, анонімна заявка, гаряча лінія МОУ **1512** |
+| [abroad.html](https://1mb160ombr.army/abroad.html) | Долучитись перебуваючи за кордоном: маршрут через Український легіон, вимоги, документи, FAQ, офіційна форма [legion.army.gov.ua](https://legion.army.gov.ua/?utm_source=ares-site&utm_medium=referral&utm_campaign=ares-160&utm_content=readme-pages#join) |
+| [privacy.html](https://1mb160ombr.army/privacy.html) | Політика конфіденційності: які дані збирає анонімна заявка, куди вони потрапляють, як попросити їх видалити |
+| [404.html](https://1mb160ombr.army/404.html) | Сторінка «не знайдено» (`noindex`): посилання на головну, СЗЧ і анонімну заявку. Шляхи абсолютні від `/`, щоб стилі відкривались і з неіснуючої адреси |
 
 ## Скриншоти · Screenshots
 Внутрішні знімки з папки `_shots/` (зокрема старі PL/EN) прибрано з гілки, яку віддає GitHub Pages. У `.nojekyll` Jekyll вимкнено, тож `exclude` у `_config.yml` їх би не сховав. Файли лишаються в історії git.
@@ -42,21 +42,30 @@ python3 -m http.server 8765   # у корені репозиторію
 | Перевірка | Роль |
 |---|---|
 | `site-checks` | Блокує. HTML ([html-validate](.github/htmlvalidate.json)) і внутрішні посилання та якорі (lychee, offline). Точне ім’я required status check — `site-checks`. |
-| `external-links` | Звіт. Зовнішні URL не валять збірку: частина держсайтів віддає 403 ботам (наприклад `lfrecruiting.mil.gov.ua`). |
-| `content-guard` | Звіт, поки в job стоїть `continue-on-error: true`. Падає, якщо в HTML є `noindex` (навіть у коментарі), видимі чернетки (`class="tbd"` поза коментарями, `[уточнити`, `заглушка`, `чернетка` і форми на `чернетк…`, `не публікувати`) або `href="#"`. |
+| `external-links` | Блокує. Звичайні зовнішні URL перевіряються зі строгим списком статусів. Хости `.gov.ua` і посилання Google Maps перевіряються окремо: HTTP 403 від бот-фільтра вважається досяжним, 404 і інші помилки як і раніше валять перевірку. |
+| `content-guard` | Блокує. Падає, якщо в HTML є `noindex` (навіть у коментарі), крім навмисного `noindex` у `404.html`; видимі чернетки (`class="tbd"` поза коментарями, `[уточнити`, `заглушка`, `чернетка` і форми на `чернетк…`, `не публікувати`) або `href="#"`. |
 | `lighthouse` | Звіт, mobile. Пороги: SEO ≥ 0.9, accessibility ≥ 0.9. |
 
 html-validate іде від пресета recommended. Вимкнені лише правила, які поточні сторінки свідомо не виконують: нижній регістр `<!doctype html>`, кілька inline-стилів, title довший за 70 символів, пробіли в телефонних номерах, `<input>` без `type` (тип і так `text`), мобільне `<nav>` без окремого `aria-label`, пропуск рівня заголовка (h1→h3 у смузі довіри, h2→h4 в підвалі).
 
-Щоб зробити content guard блокуючим: у job `content-guard` змінити `continue-on-error: true` на `false`. Після цього в правилах гілки `main` додати обов’язкову перевірку з точним іменем **`content-guard`**. Блокуюча перевірка, яку варто вимагати вже зараз, має точне ім’я **`site-checks`**.
+Блокуючі перевірки: **`site-checks`**, **`content-guard`**, **`external-links`**. `lighthouse` лишається звітом.
 
 ## Структура · Layout
 ~~~
 index.html · vakansii.html · szch.html · abroad.html · privacy.html · 404.html · vacancies.json · llms.txt
+favicon.ico · site.webmanifest
 assets/css/   style.css, v2.css
 assets/js/    main.js
 assets/fonts/ Oswald, Inter
 assets/img/   шеврон, фони
+scripts/      build_vacancies.py, content_guard.py, set_domain.py
+~~~
+
+Власний домен підключається окремим кроком і зараз **не** змінює адресу `https://1mb160ombr.army/`:
+
+~~~bash
+python3 scripts/set_domain.py --dry-run example.com.ua
+python3 scripts/set_domain.py example.com.ua
 ~~~
 
 ## Статус · Status
@@ -73,6 +82,12 @@ assets/img/   шеврон, фони
 <sub>Частина екосистеми [«Арес»](https://github.com/ares1bat) · база знань — [ares-docs](https://github.com/ares1bat/ares-docs) · бренд — [ares-brand](https://github.com/ares1bat/ares-brand). © Проєкт «Арес», усі права застережено.</sub>
 
 ## Зміни
+
+### 21.12.2026
+- Прибрано позначку «Демо-версія сайту» з підвалу всіх сторінок і з надзаголовка `privacy.html`.
+- Додано `favicon.ico` і `site.webmanifest` з відносними шляхами до іконок.
+- CI: `content-guard` не вважає помилкою навмисний `noindex` у `404.html`; `external-links` приймає HTTP 403 лише для `.gov.ua` і Google Maps. Обидві перевірки блокуючі.
+- Додано `scripts/set_domain.py` для перемикання на власний домен одним кроком. Поточні URL GitHub Pages не змінювались.
 
 ### 16.12.2026
 - Головна: шість карток посад із сумою «до» і кнопкою «Знайти вакансію».
@@ -105,7 +120,7 @@ assets/img/   шеврон, фони
 - CI: блокуюча перевірка `site-checks` (HTML і внутрішні посилання); звіти `external-links`, `content-guard`, `lighthouse`. Див. [Перевірки CI](#перевірки-ci--ci).
 - Вихідні посилання на legion.army.gov.ua позначено UTM (`utm_source=ares-site`, `utm_medium=referral`, `utm_campaign=ares-160`); якір `#join` збережено.
 - Прибрано порожні `href="#"`, де є існуючий розділ сайту; якщо цілі немає — посилання знято. Три «Детальніше» в картках вакансій-заглушках лишені.
-- Додано `404.html` (українською, `noindex`, шляхи від `/ares-160-ombr/`).
+- Додано `404.html` (українською, `noindex`, шляхи від `/`).
 - Папку `_shots/` прибрано з гілки Pages. Історія git ці файли ще містить.
 - Розділ «Ресурси та можливості»: картки моніторингу («Держава», «Світ», «Гранти», «Партнери») замінено на корисні контакти — гаряча лінія і правнича допомога, переведення через «Армія+», консультація для рідних, служба з-за кордону.
 - Перший екран головної: три рівні шляхи — повернення з СЗЧ, долучення в Україні і вступ з-за кордону. Заголовок лишається трьома рядками; третій — «В Україні і з-за кордону.».

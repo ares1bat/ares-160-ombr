@@ -1,10 +1,8 @@
 # Site checks for the static GitHub Pages site.
 #
 # Required status check to add on main: the exact check name is `site-checks`.
-#
-# content-guard reports draft markers and does not fail the workflow while
-# `continue-on-error` below is true. Change that one value to false to make
-# the guard blocking, then require the check `content-guard`.
+# content-guard and external-links are blocking: 404.html may keep noindex,
+# and protected .gov.ua hosts may answer 403 to bots.
 
 name: Site checks
 
@@ -63,9 +61,6 @@ jobs:
     name: external-links
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    # Report only. lfrecruiting.mil.gov.ua and some other gov hosts return 403
-    # to the lychee user agent; that must not fail the workflow.
-    continue-on-error: true
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -82,20 +77,38 @@ jobs:
             --max-concurrency 8
             --timeout 20
             --config .github/lychee.toml
+            --exclude 'gov\.ua'
+            --exclude 'google\.com/maps'
             index.html
             vakansii.html
             szch.html
             abroad.html
             privacy.html
 
+      # lychee 0.24 has no per-host accept list. Check protected hosts
+      # separately and treat HTTP 403 as reachable: those sites reject bots.
+      - name: Collect protected hosts
+        run: python3 scripts/collect_protected_links.py --output protected-links.txt
+
+      - name: Protected hosts (403 allowed)
+        uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
+        with:
+          fail: true
+          args: >-
+            --no-progress
+            --scheme https
+            --scheme http
+            --max-retries 1
+            --max-concurrency 8
+            --timeout 20
+            --config .github/lychee.toml
+            --accept 100..=103,200..=299,403,429
+            protected-links.txt
+
   content-guard:
     name: content-guard
     runs-on: ubuntu-latest
     timeout-minutes: 5
-    # BLOCKING SWITCH: set this to false to fail the workflow when served HTML
-    # contains noindex, visible draft markers, or href="#".
-    # Check name to require afterwards: content-guard
-    continue-on-error: true
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

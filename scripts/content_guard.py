@@ -6,9 +6,8 @@ Scans ``*.html`` under the repo root and skips ``_shots/``. Exit status:
 * ``0`` — nothing matched
 * ``1`` — at least one match
 
-The ``content-guard`` job in ``.github/workflows/site-checks.yml`` has
-``continue-on-error: true``, so this exit code is a report and does not fail
-the workflow. Set that flag to ``false`` to make the same results blocking.
+``404.html`` is allowed to carry ``noindex``: that page must stay out of
+search results. The same marker on any other served HTML page is a finding.
 """
 
 from __future__ import annotations
@@ -37,6 +36,8 @@ _DRAFT = (
 # Matched in the raw file, including comments: the bytes are still served.
 _NOINDEX = re.compile(r"noindex", re.IGNORECASE)
 _HREF_HASH = re.compile(r"""href\s*=\s*(["'])#\1""", re.IGNORECASE)
+# GitHub Pages serves this file for unknown URLs; it must stay noindex.
+_NOINDEX_ALLOWED = {"404.html"}
 
 
 def mask_comments(text: str) -> str:
@@ -75,6 +76,8 @@ def scan_text(path: Path, raw: str) -> list[Finding]:
         for match in pattern.finditer(visible):
             found.append(Finding(path, line_of(raw, match.start()), kind, snippet(raw, match.start())))
     for kind, pattern in (("noindex", _NOINDEX), ('href="#"', _HREF_HASH)):
+        if kind == "noindex" and path.name in _NOINDEX_ALLOWED:
+            continue
         for match in pattern.finditer(raw):
             found.append(Finding(path, line_of(raw, match.start()), kind, snippet(raw, match.start())))
     found.sort(key=lambda item: (item.line, item.kind))
@@ -112,7 +115,7 @@ def rel(root: Path, path: Path) -> str:
 
 def emit_report(root: Path, findings: list[Finding]) -> None:
     if not findings:
-        print("content-guard: no draft markers, noindex, or href=\"#\" in served HTML.")
+        print("content-guard: no draft markers, unexpected noindex, or href=\"#\" in served HTML.")
         summary = os.environ.get("GITHUB_STEP_SUMMARY")
         if summary:
             with open(summary, "a", encoding="utf-8") as handle:
@@ -195,9 +198,28 @@ def self_test() -> int:
         hidden = root / ".git" / "hidden.html"
         hidden.parent.mkdir()
         hidden.write_text('<span class="tbd">[уточнити]</span>', encoding="utf-8")
+        not_found = root / "404.html"
+        not_found.write_text(
+            '<meta name="robots" content="noindex">\n<p>missing</p>\n',
+            encoding="utf-8",
+        )
+        dirty_404 = root / "nested"
+        dirty_404.mkdir()
+        nested_404 = dirty_404 / "404.html"
+        nested_404.write_text(
+            '<meta name="robots" content="noindex">\n<span class="tbd">[уточнити]</span>\n',
+            encoding="utf-8",
+        )
 
         clean_findings = scan_text(clean, clean.read_text(encoding="utf-8"))
         check("comments and near-misses stay clean", clean_findings == [])
+        check(
+            "intentional noindex on 404.html is allowed",
+            scan_text(not_found, not_found.read_text(encoding="utf-8")) == [],
+        )
+        nested_kinds = [item.kind for item in scan_text(nested_404, nested_404.read_text(encoding="utf-8"))]
+        check("404.html still reports draft markers", "class=tbd" in nested_kinds)
+        check("404.html noindex stays allowed even with other findings", "noindex" not in nested_kinds)
 
         commented_kinds = [item.kind for item in scan_text(commented, commented.read_text(encoding="utf-8"))]
         check("noindex inside a comment still fails", "noindex" in commented_kinds)
@@ -216,6 +238,10 @@ def self_test() -> int:
         check("tree includes dirty.html", "dirty.html" in paths)
         check("tree skips _shots", "ignore.html" not in paths)
         check("tree skips .git", "hidden.html" not in paths)
+        check(
+            "tree allows noindex on 404.html",
+            not any(item.path.name == "404.html" and item.kind == "noindex" for item in tree),
+        )
 
     if failures:
         print("content-guard self-test failed:")
