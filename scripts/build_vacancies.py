@@ -35,6 +35,13 @@ ORG_NAME = "1 механізований батальйон «Арес» 160 о�
 ORG_SHORT = "1 МБ «Арес» 160 ОМБр"
 CONTACT_EMAIL = "info@1mb160ombr.army"
 CONTACT_PHONE = "+380990641565"
+SAME_AS = [
+    "https://t.me/Ares160ombr",
+    "https://x.com/Ares160ombr",
+    "https://www.instagram.com/ares.1bat/",
+    "https://www.facebook.com/ares160ombr",
+    "https://www.tiktok.com/@ares160ombr",
+]
 DATE_POSTED = "2026-12-16"
 VALID_THROUGH = "2027-03-16"
 UPDATED = "2026-12-16"
@@ -199,7 +206,7 @@ def job_posting(row: dict) -> dict:
             "@type": "Organization",
             "@id": f"{SITE}/#organization",
             "name": ORG_NAME,
-            "sameAs": f"{SITE}/",
+            "sameAs": SAME_AS,
             "logo": f"{SITE}/assets/img/ares-chevron-640.webp",
             "email": CONTACT_EMAIL,
             "telephone": CONTACT_PHONE,
@@ -268,6 +275,10 @@ def options(values: list[str]) -> str:
 
 SPRITE = """<svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-tg" viewBox="0 0 24 24"><path d="M21.4 3.6 2.9 10.8c-1.2.5-1.2 1.6 0 2l4.7 1.5 1.8 5.6c.2.7 1 .9 1.6.4l2.6-2.4 5 3.7c.6.4 1.5.1 1.7-.7l3.1-15c.3-1.2-.8-2-1.9-1.5zM9.6 14.1l8.6-7.7-6.9 9.1-.3 3.2-1.4-4.6z"/></symbol>
+  <symbol id="i-social-x" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.73-8.835L1.254 2.25H8.08l4.253 5.622L18.244 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.35" cy="6.65" r="1.05"/></symbol>
+  <symbol id="i-fb" viewBox="0 0 24 24"><path d="M14.2 8.2h2.6V5h-2.6c-2.5 0-4.4 2-4.4 4.5V12H8v3.2h1.8V21h3.3v-5.8h2.7l.5-3.2h-3.2V9.6c0-.8.6-1.4 1.1-1.4z"/></symbol>
+  <symbol id="i-tt" viewBox="0 0 24 24"><path d="M14.1 3h2.3c.3 2.3 1.8 4.1 4.1 4.5v2.4c-1.6-.1-3.1-.7-4.3-1.7v6.5A5.7 5.7 0 1 1 9.4 9.1v2.5a3.2 3.2 0 1 0 2.4 3.1V3h2.3z"/></symbol>
   <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></symbol>
   <symbol id="i-ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="m5.3 5.3 13.4 13.4"/></symbol>
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
@@ -300,6 +311,7 @@ def render_page(positions: list[dict]) -> str:
                 "url": f"{SITE}/index.html#form",
                 "availableLanguage": "Ukrainian",
             },
+            "sameAs": SAME_AS,
         },
         {
             "@type": "WebPage",
@@ -508,6 +520,13 @@ def render_page(positions: list[dict]) -> str:
       <div class="footer__brand">
         <span class="brand"><img src="assets/img/ares-chevron-120.webp" alt="" width="44" height="48"><span><span class="brand__name">АРЕС</span><span class="brand__sub">1 МБ · 160 ОМБр ЗСУ</span></span></span>
         <p>1 механізований батальйон «Арес» 160 окремої механізованої бригади Збройних Сил України.</p>
+        <nav class="footer__social" aria-label="Соцмережі проєкту «Арес»">
+          <a class="icon-btn" href="https://t.me/Ares160ombr" target="_blank" rel="noopener" title="Telegram @Ares160ombr" aria-label="Telegram"><svg class="icon icon--fill"><use href="#i-tg"/></svg></a>
+          <a class="icon-btn" href="https://x.com/Ares160ombr" target="_blank" rel="noopener" title="X @Ares160ombr" aria-label="X"><svg class="icon icon--fill"><use href="#i-social-x"/></svg></a>
+          <a class="icon-btn" href="https://www.instagram.com/ares.1bat/" target="_blank" rel="noopener" title="Instagram @ares.1bat" aria-label="Instagram"><svg class="icon"><use href="#i-ig"/></svg></a>
+          <a class="icon-btn" href="https://www.facebook.com/ares160ombr" target="_blank" rel="noopener" title="Facebook ares160ombr" aria-label="Facebook"><svg class="icon icon--fill"><use href="#i-fb"/></svg></a>
+          <a class="icon-btn" href="https://www.tiktok.com/@ares160ombr" target="_blank" rel="noopener" title="TikTok @ares160ombr" aria-label="TikTok"><svg class="icon icon--fill"><use href="#i-tt"/></svg></a>
+        </nav>
       </div>
       <div>
         <h4>Офіційні канали</h4>
@@ -515,6 +534,10 @@ def render_page(positions: list[dict]) -> str:
           <li>Телефон / WhatsApp: <a href="tel:+380990641565">+380 99 064 15 65</a></li>
           <li>E-mail: <a href="mailto:info@1mb160ombr.army">info@1mb160ombr.army</a></li>
           <li>Telegram: <a href="https://t.me/Ares160ombr" target="_blank" rel="noopener">@Ares160ombr</a></li>
+          <li>X: <a href="https://x.com/Ares160ombr" target="_blank" rel="noopener">@Ares160ombr</a></li>
+          <li>Instagram: <a href="https://www.instagram.com/ares.1bat/" target="_blank" rel="noopener">@ares.1bat</a></li>
+          <li>Facebook: <a href="https://www.facebook.com/ares160ombr" target="_blank" rel="noopener">ares160ombr</a></li>
+          <li>TikTok: <a href="https://www.tiktok.com/@ares160ombr" target="_blank" rel="noopener">@ares160ombr</a></li>
         </ul>
       </div>
       <div>

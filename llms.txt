@@ -17,7 +17,7 @@
 ## Ресурси
 
 - [Польовий посібник](https://github.com/ares1bat/SurvivalManual-UA/releases/latest): офлайн-додаток «Арес. Посібник виживання» v0.3.1, 23 розділи, демо-збірка APK (не публікація в магазині).
-- [Проєкт «Арес»](https://ares1bat.github.io/Ares-app/): сторінка проєкту «Арес» і польового застосунку v0.3.1 — місія, контакти, статус екосистеми і хронологія.
+- [Проєкт «Арес»](https://posibnyk.1mb160ombr.army/): сторінка проєкту «Арес» і польового застосунку v0.3.1 — місія, контакти, статус екосистеми і хронологія.
 - [Головна, блок ресурсів](https://1mb160ombr.army/#resources): ті самі картки на сайті батальйону.
 
 ## Сторінки
@@ -30,6 +30,10 @@
 ## Контакти
 
 - Telegram: https://t.me/Ares160ombr
+- X: https://x.com/Ares160ombr
+- Instagram: https://www.instagram.com/ares.1bat/
+- Facebook: https://www.facebook.com/ares160ombr
+- TikTok: https://www.tiktok.com/@ares160ombr
 - E-mail: info@1mb160ombr.army
 - Телефон / WhatsApp: +380 99 064 15 65
 - Гаряча лінія МОУ: 1512
