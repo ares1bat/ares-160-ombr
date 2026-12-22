@@ -33,6 +33,8 @@ SITE = "https://1mb160ombr.army"
 PAGE_URL = f"{SITE}/vakansii.html"
 ORG_NAME = "1 механізований батальйон «Арес» 160 окремої механізованої бригади Збройних Сил України"
 ORG_SHORT = "1 МБ «Арес» 160 ОМБр"
+CONTACT_EMAIL = "info@1mb160ombr.army"
+CONTACT_PHONE = "+380990641565"
 DATE_POSTED = "2026-12-16"
 VALID_THROUGH = "2027-03-16"
 UPDATED = "2026-12-16"
@@ -138,6 +140,8 @@ def write_public_json(positions: list[dict]) -> None:
             "Без кількостей місць, локацій, імен, командирів, штатних кодів і опису структури підрозділів."
         ),
         "hiring_organization": ORG_NAME,
+        "email": CONTACT_EMAIL,
+        "telephone": CONTACT_PHONE,
         "page": PAGE_URL,
         "apply": f"{SITE}/index.html#form",
         "date_posted": DATE_POSTED,
@@ -193,9 +197,12 @@ def job_posting(row: dict) -> dict:
         "identifier": {"@type": "PropertyValue", "name": ORG_SHORT, "value": row["id"]},
         "hiringOrganization": {
             "@type": "Organization",
+            "@id": f"{SITE}/#organization",
             "name": ORG_NAME,
             "sameAs": f"{SITE}/",
             "logo": f"{SITE}/assets/img/ares-chevron-640.webp",
+            "email": CONTACT_EMAIL,
+            "telephone": CONTACT_PHONE,
         },
         "applicantLocationRequirements": {"@type": "Country", "name": "Україна"},
         "baseSalary": {
@@ -212,6 +219,8 @@ def job_posting(row: dict) -> dict:
             "@type": "ContactPoint",
             "url": apply,
             "contactType": "recruiting",
+            "email": CONTACT_EMAIL,
+            "telephone": CONTACT_PHONE,
         },
     }
 
@@ -274,6 +283,24 @@ def render_page(positions: list[dict]) -> str:
     hot = [row for row in positions if row["гаряча"] == "так"]
     rest = [row for row in positions if row["гаряча"] != "так"]
     graph = [
+        {
+            "@type": "Organization",
+            "@id": f"{SITE}/#organization",
+            "name": ORG_NAME,
+            "alternateName": ORG_SHORT,
+            "url": f"{SITE}/",
+            "logo": f"{SITE}/assets/img/ares-chevron-640.webp",
+            "email": CONTACT_EMAIL,
+            "telephone": CONTACT_PHONE,
+            "contactPoint": {
+                "@type": "ContactPoint",
+                "contactType": "recruiting",
+                "email": CONTACT_EMAIL,
+                "telephone": CONTACT_PHONE,
+                "url": f"{SITE}/index.html#form",
+                "availableLanguage": "Ukrainian",
+            },
+        },
         {
             "@type": "WebPage",
             "@id": PAGE_URL,
@@ -391,7 +418,7 @@ def render_page(positions: list[dict]) -> str:
       <span class="eyebrow">Рекрутинг</span>
       <h1 class="h2" id="vak-title">Знайти <em>вакансію</em></h1>
       <p class="lead">Типи відкритих посад в 1 механізованому батальйоні «Арес» 160 ОМБр. Заявка → співбесіда → ВЛК → БЗВП 45 днів → посада.</p>
-      <p class="note">Регістр і апостроф не мають значення. <a href="index.html#vacancies">Шість пропозицій на головній</a>.</p>
+      <p class="note">Питання щодо посад: e-mail <a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a> або Telegram <a href="https://t.me/Ares160ombr" target="_blank" rel="noopener">@Ares160ombr</a>. Регістр і апостроф не мають значення. <a href="index.html#vacancies">Шість пропозицій на головній</a>.</p>
     </div>
   </section>
   <section class="section" aria-labelledby="filters-title">
@@ -486,7 +513,7 @@ def render_page(positions: list[dict]) -> str:
         <h4>Офіційні канали</h4>
         <ul>
           <li>Телефон / WhatsApp: <a href="tel:+380990641565">+380 99 064 15 65</a></li>
-          <li>E-mail: <a href="mailto:ares.1bat@gmail.com">ares.1bat@gmail.com</a></li>
+          <li>E-mail: <a href="mailto:info@1mb160ombr.army">info@1mb160ombr.army</a></li>
           <li>Telegram: <a href="https://t.me/Ares160ombr" target="_blank" rel="noopener">@Ares160ombr</a></li>
         </ul>
       </div>

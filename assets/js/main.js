@@ -23,7 +23,7 @@
     var head=posValue?('Заявка на посаду в «Арес»\nПосада: '+posValue):'Анонімна заявка (повернення з СЗЧ)';
     var subject=posValue?'Заявка на посаду — «Арес»':'Анонімна заявка — повернення з СЗЧ';
     var txt=head+'\nІм’я/позивний: '+f.name.value+'\nКонтакт: '+f.contact.value+'\nЗручніше: '+(via?labels[via.value]:'—');
-    if(mode==='mail'){location.href='mailto:ares.1bat@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(txt);}
+    if(mode==='mail'){location.href='mailto:info@1mb160ombr.army?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(txt);}
     else{window.open('https://wa.me/380990641565?text='+encodeURIComponent(txt),'_blank','noopener');}
     f.classList.add('sent');});}
 })();
