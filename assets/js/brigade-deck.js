@@ -10,6 +10,12 @@
   var controls = root.querySelector("[data-brigade-controls]");
   var n = slides.length;
   var index = 0;
+  var timer = null;
+  var hoverPaused = false;
+  var focusPaused = false;
+  var hiddenPaused = document.hidden;
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var INTERVAL_MS = 4800;
   if (!n || !viewport) return;
 
   function show(next) {
@@ -27,10 +33,39 @@
     if (count) count.textContent = (index + 1) + " / " + n;
     if (bar) bar.style.width = ((index + 1) / n * 100) + "%";
     viewport.setAttribute("aria-label", "Слайд " + (index + 1) + " з " + n);
+    startTimer();
   }
 
   function go(step) {
     show(index + step);
+  }
+
+  function focusInside() {
+    var active = document.activeElement;
+    return !!(active && active !== document.body && root.contains(active));
+  }
+
+  function canAutoplay() {
+    return n > 1 && !reduceMotion.matches && !hoverPaused && !focusPaused && !focusInside() && !hiddenPaused;
+  }
+
+  function stopTimer() {
+    if (timer) {
+      clearTimeout(timer);
+      timer = null;
+    }
+  }
+
+  function startTimer() {
+    stopTimer();
+    if (!canAutoplay()) return;
+    timer = setTimeout(function () {
+      if (!canAutoplay()) {
+        startTimer();
+        return;
+      }
+      go(1);
+    }, INTERVAL_MS);
   }
 
   root.classList.add("is-ready");
@@ -82,4 +117,33 @@
     go(dx < 0 ? 1 : -1);
   });
   viewport.addEventListener("pointercancel", function () { tracking = false; });
+
+  root.addEventListener("mouseenter", function () {
+    hoverPaused = true;
+    stopTimer();
+  });
+  root.addEventListener("mouseleave", function () {
+    hoverPaused = false;
+    startTimer();
+  });
+  root.addEventListener("focusin", function () {
+    focusPaused = true;
+    stopTimer();
+  });
+  root.addEventListener("focusout", function (event) {
+    if (root.contains(event.relatedTarget)) return;
+    focusPaused = false;
+    startTimer();
+  });
+  document.addEventListener("visibilitychange", function () {
+    hiddenPaused = document.hidden;
+    if (hiddenPaused) stopTimer();
+    else startTimer();
+  });
+  function onMotionChange() {
+    if (reduceMotion.matches) stopTimer();
+    else startTimer();
+  }
+  if (reduceMotion.addEventListener) reduceMotion.addEventListener("change", onMotionChange);
+  else if (reduceMotion.addListener) reduceMotion.addListener(onMotionChange);
 })();

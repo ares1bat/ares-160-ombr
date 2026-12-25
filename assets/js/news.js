@@ -86,9 +86,6 @@
         return "<li>" + escapeHtml(tag) + "</li>";
       }).join("");
       var day = issue.dayOfWar ? " · " + escapeHtml(issue.dayOfWar) + "-та доба" : "";
-      var pdf = issue.pdf
-        ? '<a class="btn btn--ghost" href="' + escapeHtml(issue.pdf) + '">Завантажити PDF</a>'
-        : "";
       return (
         '<article class="news-card">' +
           '<div class="news-card__meta">' +
@@ -99,7 +96,6 @@
           "<p>" + escapeHtml(issue.summary) + "</p>" +
           '<div class="btns">' +
             '<a class="btn btn--gold" href="' + escapeHtml(issue.url) + '">Читати дайджест</a>' +
-            pdf +
           "</div>" +
         "</article>"
       );
@@ -120,7 +116,6 @@
       var lead = feature.querySelector("[data-feature-lead]");
       var date = feature.querySelector("[data-feature-date]");
       var read = feature.querySelector("[data-feature-read]");
-      var pdf = feature.querySelector("[data-feature-pdf]");
       var copy = feature.querySelector("[data-copy-url]");
       if (title && latest.title) title.textContent = latest.title;
       if (lead && latest.summary) lead.textContent = latest.summary;
@@ -128,7 +123,6 @@
         date.textContent = formatDate(latest.date) + (latest.dayOfWar ? " · " + latest.dayOfWar + "-та доба" : "");
       }
       if (read && latest.url) read.setAttribute("href", latest.url);
-      if (pdf && latest.pdf) pdf.setAttribute("href", latest.pdf);
       if (copy && latest.url) copy.setAttribute("data-copy-url", absUrl(latest.url));
       var list = feature.querySelector("[data-feature-highlights]");
       if (list && latest.highlights && latest.highlights.length) {
