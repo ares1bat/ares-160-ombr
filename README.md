@@ -21,7 +21,7 @@
 |---|---|
 | [index.html](https://1mb160ombr.army/) | Головна: три шляхи (СЗЧ / в Україні / з-за кордону), шість пропозицій посад, про батальйон, ресурси та можливості, історії, FAQ, форма заявки |
 | [vakansii.html](https://1mb160ombr.army/vakansii.html) | Знайти вакансію: пошук і фільтри типів відкритих посад. Машиночитна копія — [vacancies.json](https://1mb160ombr.army/vacancies.json), опис для агентів — [llms.txt](https://1mb160ombr.army/llms.txt) |
-| [news.html](https://1mb160ombr.army/news.html) | Новини та щоденні дайджести. Архів читається з [news/index.json](https://1mb160ombr.army/news/index.json); кожен випуск — окрема HTML-сторінка `/news/YYYY-MM-DD.html` і PDF |
+| [news.html](https://1mb160ombr.army/news.html) | Новини та щоденні дайджести. Архів читається з [news/index.json](https://1mb160ombr.army/news/index.json); кожен випуск — окрема HTML-сторінка `/news/YYYY-MM-DD.html` |
 | [szch.html](https://1mb160ombr.army/szch.html) | Повернення з СЗЧ: звернення батальйону, страхи → відповіді, 5 кроків, FAQ, анонімна заявка, гаряча лінія МОУ **1512** |
 | [abroad.html](https://1mb160ombr.army/abroad.html) | Долучитись перебуваючи за кордоном: маршрут через Український легіон, вимоги, документи, FAQ, офіційна форма [legion.army.gov.ua](https://legion.army.gov.ua/?utm_source=ares-site&utm_medium=referral&utm_campaign=ares-160&utm_content=readme-pages#join) |
 | [privacy.html](https://1mb160ombr.army/privacy.html) | Політика конфіденційності: які дані збирає анонімна заявка, куди вони потрапляють, як попросити їх видалити |
@@ -85,7 +85,7 @@ python3 scripts/set_domain.py example.com.ua
 ## Зміни
 
 ### 25.12.2026
-- Додано розділ «Новини»: `news.html`, архів `news/index.json` і перший випуск `news/2026-12-24.html` з PDF. Пункт «Новини» з’явився в меню та підвалі всіх сторінок. З `sitemap.xml` прибрано `vacancies.json`.
+- Додано розділ «Новини»: `news.html`, архів `news/index.json` і перший випуск `news/2026-12-24.html`. Пункт «Новини» з’явився в меню та підвалі всіх сторінок. З `sitemap.xml` прибрано `vacancies.json`.
 
 ### 22.12.2026
 - Контактна пошта сайту оновлена на `info@1mb160ombr.army` у підвалах, формах, політиці конфіденційності, `llms.txt` і JSON-LD. Пошту додано там, де є блоки зв’язку без e-mail: FAQ, звернення батальйону, сторінка «За кордоном», перелік вакансій.

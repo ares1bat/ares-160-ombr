@@ -42,7 +42,7 @@
 .news-highlights b{display:block;margin-bottom:6px;font-family:var(--display);font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-2)}
 .news-highlights span{display:block;color:#D6DAE0;font-size:14.5px;line-height:1.45}
 .news-actions{display:flex;flex-wrap:wrap;gap:10px}
-.news-actions .btn{min-height:48px}
+.news-actions .btn{min-height:48px;min-width:min(100%,220px)}
 .news-copy-status{min-height:1.4em;margin:12px 0 0;color:var(--gold-2);font-size:14px}
 
 .news-archive{display:grid;grid-template-columns:1fr;gap:14px}
