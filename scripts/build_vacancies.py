@@ -382,6 +382,7 @@ def render_page(positions: list[dict]) -> str:
       <a href="szch.html">Повернення з СЗЧ</a>
       <a href="abroad.html">За кордоном</a>
       <a href="vakansii.html" aria-current="page">Вакансії</a>
+      <a href="news.html">Новини</a>
       <a href="index.html#resources">Ресурси</a>
       <a href="index.html#about">Про батальйон</a>
       <a href="index.html#stories">Історії</a>
@@ -404,6 +405,7 @@ def render_page(positions: list[dict]) -> str:
     <a href="szch.html" data-menu-close>Повернення з СЗЧ</a>
     <a href="abroad.html" data-menu-close>За кордоном</a>
     <a href="vakansii.html" data-menu-close aria-current="page">Вакансії</a>
+    <a href="news.html" data-menu-close>Новини</a>
     <a href="index.html#resources" data-menu-close>Ресурси</a>
     <a href="index.html#about" data-menu-close>Про батальйон</a>
     <a href="index.html#stories" data-menu-close>Історії</a>
@@ -524,6 +526,7 @@ def render_page(positions: list[dict]) -> str:
           <li><a href="abroad.html">За кордоном</a></li>
           <li><a href="index.html#faq-family">Для рідних</a></li>
           <li><a href="vakansii.html" aria-current="page">Вакансії</a></li>
+          <li><a href="news.html">Новини</a></li>
           <li><a href="index.html#resources">Ресурси</a></li>
           <li><a href="index.html#transfer">Переведення</a></li>
           <li><a href="index.html#about">Про батальйон</a></li>

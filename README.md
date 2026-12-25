@@ -21,6 +21,7 @@
 |---|---|
 | [index.html](https://1mb160ombr.army/) | Головна: три шляхи (СЗЧ / в Україні / з-за кордону), шість пропозицій посад, про батальйон, ресурси та можливості, історії, FAQ, форма заявки |
 | [vakansii.html](https://1mb160ombr.army/vakansii.html) | Знайти вакансію: пошук і фільтри типів відкритих посад. Машиночитна копія — [vacancies.json](https://1mb160ombr.army/vacancies.json), опис для агентів — [llms.txt](https://1mb160ombr.army/llms.txt) |
+| [news.html](https://1mb160ombr.army/news.html) | Новини та щоденні дайджести. Архів читається з [news/index.json](https://1mb160ombr.army/news/index.json); кожен випуск — окрема HTML-сторінка `/news/YYYY-MM-DD.html` і PDF |
 | [szch.html](https://1mb160ombr.army/szch.html) | Повернення з СЗЧ: звернення батальйону, страхи → відповіді, 5 кроків, FAQ, анонімна заявка, гаряча лінія МОУ **1512** |
 | [abroad.html](https://1mb160ombr.army/abroad.html) | Долучитись перебуваючи за кордоном: маршрут через Український легіон, вимоги, документи, FAQ, офіційна форма [legion.army.gov.ua](https://legion.army.gov.ua/?utm_source=ares-site&utm_medium=referral&utm_campaign=ares-160&utm_content=readme-pages#join) |
 | [privacy.html](https://1mb160ombr.army/privacy.html) | Політика конфіденційності: які дані збирає анонімна заявка, куди вони потрапляють, як попросити їх видалити |
@@ -42,7 +43,7 @@ python3 -m http.server 8765   # у корені репозиторію
 | Перевірка | Роль |
 |---|---|
 | `site-checks` | Блокує. HTML ([html-validate](.github/htmlvalidate.json)) і внутрішні посилання та якорі (lychee, offline). Точне ім’я required status check — `site-checks`. |
-| `external-links` | Блокує. Звичайні зовнішні URL перевіряються зі строгим списком статусів. Хости `.gov.ua` і посилання Google Maps перевіряються окремо: HTTP 403 від бот-фільтра вважається досяжним, 404 і інші помилки як і раніше валять перевірку. |
+| `external-links` | Блокує. Звичайні зовнішні URL перевіряються зі строгим списком статусів. Хости `.gov.ua`, `censor.net` і посилання Google Maps перевіряються окремо: HTTP 403 від бот-фільтра вважається досяжним, 404 і інші помилки як і раніше валять перевірку. |
 | `content-guard` | Блокує. Падає, якщо в HTML є `noindex` (навіть у коментарі), крім навмисного `noindex` у `404.html`; видимі чернетки (`class="tbd"` поза коментарями, `[уточнити`, `заглушка`, `чернетка` і форми на `чернетк…`, `не публікувати`) або `href="#"`. |
 | `lighthouse` | Звіт, mobile. Пороги: SEO ≥ 0.9, accessibility ≥ 0.9. |
 
@@ -52,10 +53,10 @@ html-validate іде від пресета recommended. Вимкнені лиш�
 
 ## Структура · Layout
 ~~~
-index.html · vakansii.html · szch.html · abroad.html · privacy.html · 404.html · vacancies.json · llms.txt
+index.html · vakansii.html · news.html · news/ · szch.html · abroad.html · privacy.html · 404.html · vacancies.json · llms.txt
 favicon.ico · site.webmanifest
-assets/css/   style.css, v2.css
-assets/js/    main.js
+assets/css/   style.css, v2.css, news.css
+assets/js/    main.js, news.js
 assets/fonts/ Oswald, Inter
 assets/img/   шеврон, фони
 scripts/      build_vacancies.py, content_guard.py, set_domain.py
@@ -82,6 +83,9 @@ python3 scripts/set_domain.py example.com.ua
 <sub>Частина екосистеми [«Арес»](https://github.com/ares1bat) · база знань — [ares-docs](https://github.com/ares1bat/ares-docs) · бренд — [ares-brand](https://github.com/ares1bat/ares-brand). © Проєкт «Арес», усі права застережено.</sub>
 
 ## Зміни
+
+### 25.12.2026
+- Додано розділ «Новини»: `news.html`, архів `news/index.json` і перший випуск `news/2026-12-24.html` з PDF. Пункт «Новини» з’явився в меню та підвалі всіх сторінок. З `sitemap.xml` прибрано `vacancies.json`.
 
 ### 22.12.2026
 - Контактна пошта сайту оновлена на `info@1mb160ombr.army` у підвалах, формах, політиці конфіденційності, `llms.txt` і JSON-LD. Пошту додано там, де є блоки зв’язку без e-mail: FAQ, звернення батальйону, сторінка «За кордоном», перелік вакансій.

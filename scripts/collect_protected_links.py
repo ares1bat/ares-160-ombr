@@ -3,7 +3,8 @@
 
 lychee 0.24 cannot accept HTTP 403 per host. The external-links job therefore
 checks ordinary URLs with the strict accept list, then re-checks government
-``.gov.ua`` hosts and the Google Maps search URL with 403 allowed.
+``.gov.ua`` hosts, the Google Maps search URL, and bot-walled news hosts
+with 403 allowed.
 """
 
 from __future__ import annotations
@@ -17,12 +18,17 @@ ROOT = Path(__file__).resolve().parents[1]
 PAGES = (
     "index.html",
     "vakansii.html",
+    "news.html",
+    "news/2026-12-24.html",
     "szch.html",
     "abroad.html",
     "privacy.html",
 )
 _URL = re.compile(r"""https?://[^\s"'<>]+""")
-_PROTECTED = re.compile(r"(?:^|\.)gov\.ua(?:[:/?#]|$)|google\.com/maps", re.IGNORECASE)
+_PROTECTED = re.compile(
+    r"(?:^|\.)gov\.ua(?:[:/?#]|$)|google\.com/maps|censor\.net",
+    re.IGNORECASE,
+)
 
 
 def collect(root: Path) -> list[str]:

@@ -44,6 +44,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .nav{display:flex;gap:4px;margin-left:auto}
 .nav a{font-size:14px;font-weight:500;color:#C9CDD3;padding:8px 11px;border-radius:8px;transition:.2s;white-space:nowrap}
 .nav a:hover{color:#fff;background:rgba(255,255,255,.05)}
+.nav a[aria-current="page"]{color:#fff;background:rgba(234,154,50,.12)}
 .header__actions{display:flex;align-items:center;gap:10px}
 .icon-btn{width:42px;height:42px;display:grid;place-items:center;border-radius:10px;border:1px solid var(--line-2);background:transparent;color:#d6dae0;cursor:pointer;padding:0;transition:.2s}
 .icon-btn:hover{border-color:var(--gold);color:var(--gold-2)}
@@ -347,6 +348,8 @@ button,input,select,textarea{font:inherit;color:inherit}
 .mmenu__top{display:flex;justify-content:space-between;align-items:center}
 .mmenu nav{display:grid;margin-top:28px}
 .mmenu nav a{font-family:var(--display);font-size:28px;text-transform:uppercase;padding:12px 0;border-bottom:1px solid var(--line)}
+.mmenu nav a[aria-current="page"]{color:var(--gold-2)}
+.footer a[aria-current="page"]{color:var(--gold-2)}
 .mmenu .btn{margin-top:28px}
 
 .protobar__short{display:none}
