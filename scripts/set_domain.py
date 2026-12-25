@@ -38,10 +38,13 @@ OLD_ROOT = "/" + _OLD_PROJECT + "/"
 SITE_FILES = (
     "index.html",
     "vakansii.html",
+    "news.html",
     "szch.html",
     "abroad.html",
     "privacy.html",
     "404.html",
+    "news/index.json",
+    "news/2026-12-24.html",
     "sitemap.xml",
     "robots.txt",
     "llms.txt",

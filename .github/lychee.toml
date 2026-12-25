@@ -1,7 +1,13 @@
 # Shared by the blocking internal check and the external report.
 # Placeholder href="#" is owned by scripts/content_guard.py, not by lychee,
 # so draft links do not fail site-checks while copy is still being filled in.
-exclude = ["#$"]
+exclude = [
+  "#$",
+  # Canonical/OG URLs for pages that land with this change. External lychee
+  # checks the live site; until main is published these addresses 404.
+  "https://1mb160ombr.army/news.html",
+  "https://1mb160ombr.army/news/2026-12-24.html",
+]
 
 # Screenshot tooling is not part of the published site.
 exclude_path = ["_shots"]

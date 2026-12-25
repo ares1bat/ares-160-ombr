@@ -34,7 +34,7 @@ jobs:
           node-version: 22
 
       - name: Validate HTML
-        run: npx --yes html-validate@10.5.0 --config .github/htmlvalidate.json --formatter stylish ./*.html
+        run: npx --yes html-validate@10.5.0 --config .github/htmlvalidate.json --formatter stylish ./*.html ./news/*.html
 
       - name: Internal links and anchors
         uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
@@ -47,12 +47,15 @@ jobs:
             --config .github/lychee.toml
             index.html
             vakansii.html
+            news.html
+            news/2026-12-24.html
             szch.html
             abroad.html
             privacy.html
             assets/css/style.css
             assets/css/v2.css
             assets/css/vakansii.css
+            assets/css/news.css
 
       - name: Content guard self-test
         run: python3 scripts/content_guard.py --self-test
@@ -79,14 +82,19 @@ jobs:
             --config .github/lychee.toml
             --exclude 'gov\.ua'
             --exclude 'google\.com/maps'
+            --exclude 'censor\.net'
             index.html
             vakansii.html
+            news.html
+            news/2026-12-24.html
             szch.html
             abroad.html
             privacy.html
 
       # lychee 0.24 has no per-host accept list. Check protected hosts
       # separately and treat HTTP 403 as reachable: those sites reject bots.
+      # censor.net is included because the daily digest cites it and the host
+      # answers automated checkers with a Cloudflare 403 challenge.
       - name: Collect protected hosts
         run: python3 scripts/collect_protected_links.py --output protected-links.txt
 
