@@ -20,6 +20,7 @@ PAGES = (
     "vakansii.html",
     "news.html",
     "news/2026-12-24.html",
+    "news/2026-12-26.html",
     "szch.html",
     "abroad.html",
     "privacy.html",

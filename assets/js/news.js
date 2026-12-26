@@ -79,13 +79,28 @@
     return parts[2] + "." + parts[1] + "." + parts[0];
   }
 
+  function dayOfWarLabel(day) {
+    var n = Number(day);
+    if (!n) return "";
+    var mod100 = n % 100;
+    var mod10 = n % 10;
+    var suffix = "та";
+    if (mod100 < 11 || mod100 > 14) {
+      if (mod10 === 1) suffix = "ша";
+      else if (mod10 === 2) suffix = "га";
+      else if (mod10 === 3) suffix = "тя";
+      else if (mod10 === 7 || mod10 === 8) suffix = "ма";
+    }
+    return n + "-" + suffix + " доба";
+  }
+
   function renderIssues(issues) {
     if (!issues || !issues.length) return;
     archive.innerHTML = issues.map(function (issue) {
       var tags = (issue.tags || []).map(function (tag) {
         return "<li>" + escapeHtml(tag) + "</li>";
       }).join("");
-      var day = issue.dayOfWar ? " · " + escapeHtml(issue.dayOfWar) + "-та доба" : "";
+      var day = issue.dayOfWar ? " · " + escapeHtml(dayOfWarLabel(issue.dayOfWar)) : "";
       return (
         '<article class="news-card">' +
           '<div class="news-card__meta">' +
@@ -120,7 +135,7 @@
       if (title && latest.title) title.textContent = latest.title;
       if (lead && latest.summary) lead.textContent = latest.summary;
       if (date) {
-        date.textContent = formatDate(latest.date) + (latest.dayOfWar ? " · " + latest.dayOfWar + "-та доба" : "");
+        date.textContent = formatDate(latest.date) + (latest.dayOfWar ? " · " + dayOfWarLabel(latest.dayOfWar) : "");
       }
       if (read && latest.url) read.setAttribute("href", latest.url);
       if (copy && latest.url) copy.setAttribute("data-copy-url", absUrl(latest.url));
