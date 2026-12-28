@@ -419,7 +419,7 @@ def render_page(positions: list[dict]) -> str:
     <div class="container">
       <span class="eyebrow">Рекрутинг</span>
       <h1 class="h2" id="vak-title">Знайти <em>вакансію</em></h1>
-      <p class="lead">Типи відкритих посад в 1 механізованому батальйоні «Арес» 160 ОМБр. Заявка → співбесіда → ВЛК → БЗВП 45 днів → посада.</p>
+      <p class="lead">Типи відкритих посад в 1 механізованому батальйоні «Арес» 160 ОМБр. Заявка → співбесіда → ВЛК → БЗВП 52 дні → посада.</p>
       <p class="note">Питання щодо посад: e-mail <a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a> або Telegram <a href="https://t.me/Ares160ombr" target="_blank" rel="noopener">@Ares160ombr</a>. Регістр і апостроф не мають значення. <a href="/#vacancies">Шість пропозицій на головній</a>.</p>
     </div>
   </section>
