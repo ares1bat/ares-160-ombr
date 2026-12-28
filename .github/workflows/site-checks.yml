@@ -49,6 +49,8 @@ jobs:
             --config .github/lychee.toml
             index.html
             vakansii.html
+            bpla.html
+            perevedennia.html
             news.html
             news/index.html
             news/2026-12-24.html
@@ -93,6 +95,8 @@ jobs:
             --exclude 'censor\.net'
             index.html
             vakansii.html
+            bpla.html
+            perevedennia.html
             news.html
             news/index.html
             news/2026-12-24.html
