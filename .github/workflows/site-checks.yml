@@ -85,6 +85,8 @@ jobs:
             --max-retries 1
             --max-concurrency 8
             --timeout 20
+            --root-dir ${{ github.workspace }}
+            --index-files index.html
             --config .github/lychee.toml
             --exclude 'gov\.ua'
             --exclude 'google\.com/maps'
@@ -119,6 +121,8 @@ jobs:
             --max-retries 1
             --max-concurrency 8
             --timeout 20
+            --root-dir ${{ github.workspace }}
+            --index-files index.html
             --config .github/lychee.toml
             --accept 100..=103,200..=299,403,429
             protected-links.txt
