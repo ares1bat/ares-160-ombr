@@ -1,5 +1,8 @@
 User-agent: *
 Allow: /
+# Cloudflare email obfuscation and other edge endpoints are not site pages.
+# Crawlers that follow rewritten mailto links hit /cdn-cgi/l/email-protection (HTTP 404).
+Disallow: /cdn-cgi/
 
 # Машиночитний опис вакансій для пошукових систем і AI-агентів:
 # https://1mb160ombr.army/llms.txt

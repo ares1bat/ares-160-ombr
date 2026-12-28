@@ -143,7 +143,7 @@ def write_public_json(positions: list[dict]) -> None:
         "email": CONTACT_EMAIL,
         "telephone": CONTACT_PHONE,
         "page": PAGE_URL,
-        "apply": f"{SITE}/index.html#form",
+        "apply": f"{SITE}/#form",
         "date_posted": DATE_POSTED,
         "valid_through": VALID_THROUGH,
         "pay_note": PAY_NOTE,
@@ -183,7 +183,7 @@ def description(row: dict) -> str:
 
 def job_posting(row: dict) -> dict:
     url = f"{PAGE_URL}#{row['id']}"
-    apply = f"{SITE}/index.html?pos={quote(row['назва'])}#form"
+    apply = f"{SITE}/?pos={quote(row['назва'])}#form"
     return {
         "@type": "JobPosting",
         "@id": url,
@@ -248,7 +248,7 @@ def article(row: dict) -> str:
         kind_class, label = chip
         css = "badge badge--red" if kind_class == "hot" else "badge"
         chip_html.append(f'<li><span class="{css}">{esc(label)}</span></li>')
-    apply = f"index.html?pos={quote(row['назва'])}#form"
+    apply = f"/?pos={quote(row['назва'])}#form"
     line = (
         f"{row['тип_функції']}. Рівень входу: {row['рівень_входу']}."
     )
@@ -297,7 +297,7 @@ def render_page(positions: list[dict]) -> str:
                 "contactType": "recruiting",
                 "email": CONTACT_EMAIL,
                 "telephone": CONTACT_PHONE,
-                "url": f"{SITE}/index.html#form",
+                "url": f"{SITE}/#form",
                 "availableLanguage": "Ukrainian",
             },
         },
@@ -374,7 +374,7 @@ def render_page(positions: list[dict]) -> str:
 </div>
 <header class="header">
   <div class="container header__row">
-    <a class="brand" href="index.html#top" aria-label="Арес — на головну">
+    <a class="brand" href="/#top" aria-label="Арес — на головну">
       <img src="assets/img/ares-chevron-120.webp" alt="Шеврон 1 МБ «Арес»" width="40" height="44">
       <span><span class="brand__name">АРЕС</span><span class="brand__sub">1 МБ · 160 ОМБр ЗСУ</span></span>
     </a>
@@ -383,15 +383,15 @@ def render_page(positions: list[dict]) -> str:
       <a href="abroad.html">За кордоном</a>
       <a href="vakansii.html" aria-current="page">Вакансії</a>
       <a href="news.html">Новини</a>
-      <a href="index.html#resources">Ресурси</a>
-      <a href="index.html#about">Про батальйон</a>
-      <a href="index.html#stories">Історії</a>
-      <a href="index.html#faq">FAQ</a>
+      <a href="/#resources">Ресурси</a>
+      <a href="/#about">Про батальйон</a>
+      <a href="/#stories">Історії</a>
+      <a href="/#faq">FAQ</a>
       <a href="#footer">Контакти</a>
     </nav>
     <div class="header__actions">
       <a class="icon-btn" href="https://t.me/Ares160ombr" target="_blank" rel="noopener" title="Telegram @Ares160ombr" aria-label="Telegram"><svg class="icon icon--fill"><use href="#i-tg"/></svg></a>
-      <a class="btn btn--red btn--sm" href="index.html#form">Повернутися з СЗЧ</a>
+      <a class="btn btn--red btn--sm" href="/#form">Повернутися з СЗЧ</a>
       <button class="icon-btn burger" type="button" aria-label="Меню" data-menu-open><svg class="icon"><use href="#i-menu"/></svg></button>
     </div>
   </div>
@@ -406,13 +406,13 @@ def render_page(positions: list[dict]) -> str:
     <a href="abroad.html" data-menu-close>За кордоном</a>
     <a href="vakansii.html" data-menu-close aria-current="page">Вакансії</a>
     <a href="news.html" data-menu-close>Новини</a>
-    <a href="index.html#resources" data-menu-close>Ресурси</a>
-    <a href="index.html#about" data-menu-close>Про батальйон</a>
-    <a href="index.html#stories" data-menu-close>Історії</a>
-    <a href="index.html#faq" data-menu-close>FAQ</a>
+    <a href="/#resources" data-menu-close>Ресурси</a>
+    <a href="/#about" data-menu-close>Про батальйон</a>
+    <a href="/#stories" data-menu-close>Історії</a>
+    <a href="/#faq" data-menu-close>FAQ</a>
     <a href="#footer" data-menu-close>Контакти</a>
   </nav>
-  <a class="btn btn--red btn--lg" href="index.html#form" data-menu-close>Повернутися з СЗЧ</a>
+  <a class="btn btn--red btn--lg" href="/#form" data-menu-close>Повернутися з СЗЧ</a>
 </div>
 <main id="top">
   <section class="section vak-hero" aria-labelledby="vak-title">
@@ -420,7 +420,7 @@ def render_page(positions: list[dict]) -> str:
       <span class="eyebrow">Рекрутинг</span>
       <h1 class="h2" id="vak-title">Знайти <em>вакансію</em></h1>
       <p class="lead">Типи відкритих посад в 1 механізованому батальйоні «Арес» 160 ОМБр. Заявка → співбесіда → ВЛК → БЗВП 45 днів → посада.</p>
-      <p class="note">Питання щодо посад: e-mail <a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a> або Telegram <a href="https://t.me/Ares160ombr" target="_blank" rel="noopener">@Ares160ombr</a>. Регістр і апостроф не мають значення. <a href="index.html#vacancies">Шість пропозицій на головній</a>.</p>
+      <p class="note">Питання щодо посад: e-mail <a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a> або Telegram <a href="https://t.me/Ares160ombr" target="_blank" rel="noopener">@Ares160ombr</a>. Регістр і апостроф не мають значення. <a href="/#vacancies">Шість пропозицій на головній</a>.</p>
     </div>
   </section>
   <section class="section" aria-labelledby="filters-title">
@@ -524,13 +524,13 @@ def render_page(positions: list[dict]) -> str:
         <ul>
           <li><a href="szch.html">Повернення з СЗЧ</a></li>
           <li><a href="abroad.html">За кордоном</a></li>
-          <li><a href="index.html#faq-family">Для рідних</a></li>
+          <li><a href="/#faq-family">Для рідних</a></li>
           <li><a href="vakansii.html" aria-current="page">Вакансії</a></li>
           <li><a href="news.html">Новини</a></li>
-          <li><a href="index.html#resources">Ресурси</a></li>
-          <li><a href="index.html#transfer">Переведення</a></li>
-          <li><a href="index.html#about">Про батальйон</a></li>
-          <li><a href="index.html#faq">Питання та відповіді</a></li>
+          <li><a href="/#resources">Ресурси</a></li>
+          <li><a href="/#transfer">Переведення</a></li>
+          <li><a href="/#about">Про батальйон</a></li>
+          <li><a href="/#faq">Питання та відповіді</a></li>
         </ul>
       </div>
       <div>
@@ -552,7 +552,7 @@ def render_page(positions: list[dict]) -> str:
 <nav class="mbar" aria-label="Швидкі дії">
   <a href="szch.html"><svg class="icon"><use href="#i-shield"/></svg>З СЗЧ</a>
   <a class="mbar__abroad" href="abroad.html"><svg class="icon"><use href="#i-arrow"/></svg>За кордоном</a>
-  <a class="mbar__main" href="index.html#form"><svg class="icon"><use href="#i-msg"/></svg>Заявка</a>
+  <a class="mbar__main" href="/#form"><svg class="icon"><use href="#i-msg"/></svg>Заявка</a>
 </nav>
 <script type="application/ld+json">{ld}</script>
 <script src="assets/js/main.js"></script>

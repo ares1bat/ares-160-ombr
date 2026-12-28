@@ -19,11 +19,14 @@ PAGES = (
     "index.html",
     "vakansii.html",
     "news.html",
+    "news/index.html",
     "news/2026-12-24.html",
     "news/2026-12-26.html",
+    "news/2026-12-28.html",
     "szch.html",
     "abroad.html",
     "privacy.html",
+    "404.html",
 )
 _URL = re.compile(r"""https?://[^\s"'<>]+""")
 _PROTECTED = re.compile(

@@ -44,15 +44,20 @@ jobs:
             --offline
             --no-progress
             --include-fragments=anchor-only
+            --root-dir ${{ github.workspace }}
+            --index-files index.html
             --config .github/lychee.toml
             index.html
             vakansii.html
             news.html
+            news/index.html
             news/2026-12-24.html
             news/2026-12-26.html
+            news/2026-12-28.html
             szch.html
             abroad.html
             privacy.html
+            404.html
             assets/css/style.css
             assets/css/v2.css
             assets/css/vakansii.css
@@ -80,6 +85,8 @@ jobs:
             --max-retries 1
             --max-concurrency 8
             --timeout 20
+            --root-dir ${{ github.workspace }}
+            --index-files index.html
             --config .github/lychee.toml
             --exclude 'gov\.ua'
             --exclude 'google\.com/maps'
@@ -87,11 +94,14 @@ jobs:
             index.html
             vakansii.html
             news.html
+            news/index.html
             news/2026-12-24.html
             news/2026-12-26.html
+            news/2026-12-28.html
             szch.html
             abroad.html
             privacy.html
+            404.html
 
       # lychee 0.24 has no per-host accept list. Check protected hosts
       # separately and treat HTTP 403 as reachable: those sites reject bots.
@@ -111,6 +121,8 @@ jobs:
             --max-retries 1
             --max-concurrency 8
             --timeout 20
+            --root-dir ${{ github.workspace }}
+            --index-files index.html
             --config .github/lychee.toml
             --accept 100..=103,200..=299,403,429
             protected-links.txt
