@@ -3,11 +3,6 @@
 # so draft links do not fail site-checks while copy is still being filled in.
 exclude = [
   "#$",
-  # Canonical/OG URLs for pages that land with this change. External lychee
-  # checks the live site; until main is published these addresses 404.
-  "https://1mb160ombr.army/news.html",
-  "https://1mb160ombr.army/news/2026-12-24.html",
-  "https://1mb160ombr.army/news/2026-12-26.html",
 ]
 
 # Screenshot tooling is not part of the published site.

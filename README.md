@@ -84,6 +84,9 @@ python3 scripts/set_domain.py example.com.ua
 
 ## Зміни
 
+### 28.12.2026
+- Індексація: у `robots.txt` закрито `/cdn-cgi/` (Cloudflare Email Obfuscation переписує mailto на `/cdn-cgi/l/email-protection`, і сканер отримує 404). Внутрішні посилання на головну ведуть на `/`, а не на `/index.html`. Додано `news/index.html`, щоб `/news/` віддавав HTML-список дайджестів із canonical на `news.html`. Оновлено `lastmod` у `sitemap.xml`.
+
 ### 26.12.2026
 - Додано дайджест 26.12.2026: `news/2026-12-26.html`, перший рядок в `news/index.json` і свіжий випуск на `news.html`. Випуск 24.12.2026 лишається в архіві. PDF не додавались.
 

@@ -7,6 +7,12 @@
     return SITE + String(path).replace(/^\//, "");
   }
 
+  function pageHref(path) {
+    if (!path) return "/";
+    if (/^https?:\/\//i.test(path) || String(path).startsWith("/")) return path;
+    return "/" + String(path).replace(/^\.\//, "");
+  }
+
   function copyWithFallback(text) {
     return new Promise(function (resolve, reject) {
       var area = document.createElement("textarea");
@@ -107,17 +113,17 @@
             '<span class="news-card__date">' + escapeHtml(formatDate(issue.date)) + day + "</span>" +
             (tags ? '<ul class="news-card__tags">' + tags + "</ul>" : "") +
           "</div>" +
-          "<h3><a href=\"" + escapeHtml(issue.url) + "\">" + escapeHtml(issue.title) + "</a></h3>" +
+          "<h3><a href=\"" + escapeHtml(pageHref(issue.url)) + "\">" + escapeHtml(issue.title) + "</a></h3>" +
           "<p>" + escapeHtml(issue.summary) + "</p>" +
           '<div class="btns">' +
-            '<a class="btn btn--gold" href="' + escapeHtml(issue.url) + '">Читати дайджест</a>' +
+            '<a class="btn btn--gold" href="' + escapeHtml(pageHref(issue.url)) + '">Читати дайджест</a>' +
           "</div>" +
         "</article>"
       );
     }).join("");
   }
 
-  fetch("news/index.json", { credentials: "same-origin" })
+  fetch("/news/index.json", { credentials: "same-origin" })
     .then(function (res) { return res.ok ? res.json() : Promise.reject(new Error("index")); })
     .then(function (data) {
       var issues = (data && data.issues) || [];
@@ -137,7 +143,7 @@
       if (date) {
         date.textContent = formatDate(latest.date) + (latest.dayOfWar ? " · " + dayOfWarLabel(latest.dayOfWar) : "");
       }
-      if (read && latest.url) read.setAttribute("href", latest.url);
+      if (read && latest.url) read.setAttribute("href", pageHref(latest.url));
       if (copy && latest.url) copy.setAttribute("data-copy-url", absUrl(latest.url));
       var list = feature.querySelector("[data-feature-highlights]");
       if (list && latest.highlights && latest.highlights.length) {
