@@ -181,6 +181,18 @@ def description(row: dict) -> str:
     )
 
 
+def structured_description(row: dict) -> str:
+    details = description(row)
+    before_pay, separator, pay = details.partition(" Грошове забезпечення: ")
+    if not separator:
+        raise ValueError(f"{row['id']}: unexpected description format")
+    pay, separator, basis = pay.partition(" Бойові виплати — ")
+    paragraphs = [before_pay, "Грошове забезпечення: " + pay]
+    if separator:
+        paragraphs.append("Бойові виплати — " + basis)
+    return "".join(f"<p>{html.escape(part, quote=False)}</p>" for part in paragraphs)
+
+
 def job_posting(row: dict) -> dict:
     url = f"{PAGE_URL}#{row['id']}"
     apply = f"{SITE}/?pos={quote(row['назва'])}#form"
@@ -188,7 +200,7 @@ def job_posting(row: dict) -> dict:
         "@type": "JobPosting",
         "@id": url,
         "title": row["назва"],
-        "description": description(row),
+        "description": structured_description(row),
         "datePosted": DATE_POSTED,
         "validThrough": VALID_THROUGH,
         "employmentType": "FULL_TIME",
@@ -203,6 +215,10 @@ def job_posting(row: dict) -> dict:
             "logo": f"{SITE}/assets/img/ares-chevron-640.webp",
             "email": CONTACT_EMAIL,
             "telephone": CONTACT_PHONE,
+        },
+        "jobLocation": {
+            "@type": "Place",
+            "address": {"@type": "PostalAddress", "addressCountry": "UA"},
         },
         "applicantLocationRequirements": {"@type": "Country", "name": "Україна"},
         "baseSalary": {
@@ -420,6 +436,7 @@ def render_page(positions: list[dict]) -> str:
       <span class="eyebrow">Рекрутинг</span>
       <h1 class="h2" id="vak-title">Знайти <em>вакансію</em></h1>
       <p class="lead">Типи відкритих посад в 1 механізованому батальйоні «Арес» 160 ОМБр. Заявка → співбесіда → ВЛК → БЗВП 52 дні → посада.</p>
+      <p class="note">Окремі сторінки: <a href="bpla.html">Вакансії БпЛА (FPV, розвідка, техніки)</a> · <a href="perevedennia.html">Переведення з іншої частини через Армія+</a></p>
       <p class="note">Питання щодо посад: e-mail <a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a> або Telegram <a href="https://t.me/Ares160ombr" target="_blank" rel="noopener">@Ares160ombr</a>. Регістр і апостроф не мають значення. <a href="/#vacancies">Шість пропозицій на головній</a>.</p>
     </div>
   </section>
@@ -526,9 +543,10 @@ def render_page(positions: list[dict]) -> str:
           <li><a href="abroad.html">За кордоном</a></li>
           <li><a href="/#faq-family">Для рідних</a></li>
           <li><a href="vakansii.html" aria-current="page">Вакансії</a></li>
+          <li><a href="bpla.html">Вакансії БпЛА</a></li>
+          <li><a href="perevedennia.html">Переведення</a></li>
           <li><a href="news.html">Новини</a></li>
           <li><a href="/#resources">Ресурси</a></li>
-          <li><a href="/#transfer">Переведення</a></li>
           <li><a href="/#about">Про батальйон</a></li>
           <li><a href="/#faq">Питання та відповіді</a></li>
         </ul>
