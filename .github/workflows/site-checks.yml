@@ -90,6 +90,7 @@ jobs:
             --root-dir ${{ github.workspace }}
             --index-files index.html
             --config .github/lychee.toml
+            --exclude '^https?://1mb160ombr\.army/'
             --exclude 'gov\.ua'
             --exclude 'google\.com/maps'
             --exclude 'censor\.net'
